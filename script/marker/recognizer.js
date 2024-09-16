@@ -6,7 +6,7 @@ export default class Recognizer {
   // in : canvas = HTML canvas : image to analyze    
   // return : {id1 : quad1, id2 : quad2, ...} : all recognized marker id (int) with their quad (Quad)
   static recognizeMarker(canvas) {
-/*
+
       // for now : only set an OpenCV image from a canvas, and draw it in another canvas
       let res={}
 
@@ -21,7 +21,7 @@ export default class Recognizer {
       dst.delete();
 
       return res;
- */
+ 
   }
 }
 

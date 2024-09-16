@@ -17,7 +17,7 @@ import * as THREE from '../lib/three/build/three.module.js';
 const main=()=> {
   // waiting for openCV loading and stream setup
   // then call the function start if ok (start can be considered as the application entry point)
-  G.captureSource = new CaptureSource('capture','source','webcam'); // id capture, id source, 'fixedImage' | 'webcam' | 'video'
+  G.captureSource = new CaptureSource('capture','source','fixedImage'); // id capture, id source, 'fixedImage' | 'webcam' | 'video'
   G.captureSource.initializeCapture().then(start);
 }
 
@@ -43,6 +43,7 @@ const initializeDemo1=()=>{
 // mainLoop (copy the capture to the source image then the source image is analyzed)
 const mainLoop=() => {
   G.captureSource.capture2Source();
+  G.markerManager.updateFromCanvas(G.captureSource.sourceCtx.canvas);
   window.requestAnimationFrame(mainLoop);
 }
 

@@ -1,4 +1,4 @@
-prénom.nom.etu@univ-lille.fr, prénom.nom.etu@univ-lille.fr
+redwane.engels.etu@univ-lille.fr, angel.hely.etu@univ-lille.fr
 
 ---
 ## Travail 01 :
