@@ -19,6 +19,7 @@ const main=()=> {
   // then call the function start if ok (start can be considered as the application entry point)
   G.captureSource = new CaptureSource('capture','source','fixedImage'); // id capture, id source, 'fixedImage' | 'webcam' | 'video'
   G.captureSource.initializeCapture().then(start);
+  
 }
 
 window.addEventListener("DOMContentLoaded",main);
@@ -33,6 +34,10 @@ const start=()=> {
 const initialize=()=>{
   G.initGlobal();
   initializeDemo1();
+  const canvas = document.getElementById("extracted0");
+  const context = canvas.getContext("2d");
+  console.log(G);
+  context.drawImage(G.captureSource.captureElt,0,0);
 }
 
 // specific initialization for a demonstration
