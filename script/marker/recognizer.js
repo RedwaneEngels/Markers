@@ -23,7 +23,7 @@ export default class Recognizer {
       cv.findContours(dst,allContour,hierarchy,cv.RETR_EXTERNAL,cv.CHAIN_APPROX_TC89_L1);
       let candidate=Recognizer.selectQuadContour(allContour);
       let viewCnt = src.clone();
-      cv.drawContours(viewCnt,candidate,-1,new cv.Scalar(255,0,0,255),2,cv.LINE_4);
+      cv.drawContours(viewCnt,allContour,-1,new cv.Scalar(255,0,0,255),2,cv.LINE_4);
 
       
       cv.imshow("dstcv2",viewCnt);
