@@ -37,7 +37,7 @@ const initialize=()=>{
   const canvas = document.getElementById("extracted0");
   const context = canvas.getContext("2d");
   console.log(G);
-  context.drawImage(G.captureSource.captureElt,0,0);
+  context.drawImage(G.captureSource.captureElt,0,0,canvas.width,canvas.height);
 }
 
 // specific initialization for a demonstration
