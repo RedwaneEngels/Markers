@@ -1,3 +1,4 @@
 /data
 /lib
-/node_module
+/node_modules
+package-lock.json
