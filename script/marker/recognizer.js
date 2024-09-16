@@ -13,7 +13,8 @@ export default class Recognizer {
       let src = cv.imread(canvas); // src set to a cv.Mat image
 
       let dst = src.clone();  // dst is a copy
-    
+      cv.cvtColor(src, dst, cv.COLOR_RGBA2GRAY); // dst sera en niveau de gris
+      cv.threshold(dst, dst, 100, 255, cv.THRESH_BINARY); // t =100 , 255= valeur donn ée si au dessus du seuil t
       cv.imshow("dstcv1",dst); // feedback : draw dst in canvas dstcv1
 
       // delete **all** cv data : do not forget to delete each useless cv data
