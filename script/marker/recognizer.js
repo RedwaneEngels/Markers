@@ -11,20 +11,50 @@ export default class Recognizer {
       let res={}
 
       let src = cv.imread(canvas); // src set to a cv.Mat image
-
+    // Seuillage et blur effect
       let dst = src.clone();  // dst is a copy
       cv.cvtColor(src, dst, cv.COLOR_RGBA2GRAY); // dst sera en niveau de gris
-      cv.threshold(dst, dst, 100, 255, cv.THRESH_BINARY); // t =100 , 255= valeur donn ée si au dessus du seuil t
-      cv.imshow("dstcv1",dst); // feedback : draw dst in canvas dstcv1
+      cv.blur(dst,dst,{width : 5, height:5});
+      cv.adaptiveThreshold(dst, dst, 255, cv.ADAPTIVE_THRESH_MEAN_C, cv.THRESH_BINARY_INV,7,4.0); // t =100 , 255= valeur donn ée si au dessus du seuil t
+    // find contours
+      let allContour = new cv.MatVector();
+      let hierarchy = new cv.Mat();
+    
+      cv.findContours(dst,allContour,hierarchy,cv.RETR_EXTERNAL,cv.CHAIN_APPROX_TC89_L1);
+      let candidate=Recognizer.selectQuadContour(allContour);
+      let viewCnt = src.clone();
+      cv.drawContours(viewCnt,candidate,-1,new cv.Scalar(255,0,0,255),2,cv.LINE_4);
 
+      
+      cv.imshow("dstcv2",viewCnt);
+      cv.imshow("dstcv1",dst); // feedback : draw dst in canvas dstcv1
       // delete **all** cv data : do not forget to delete each useless cv data
       src.delete(); 
       dst.delete();
+      viewCnt.delete();
+      candidate.delete();
 
       return res;
  
   }
+
+  static selectQuadContour(allContour)  {
+    let res=new cv.MatVector();
+
+    for(let i=0; i<allContour.size();i++) {
+      let cnt=allContour.get(i);
+      let tmp = new cv.Mat();
+      cv.approxPolyDP(cnt,tmp,3,true);
+      if(tmp.size().height==4){
+        res.push_back(tmp);
+        tmp.delete();
+        cnt.delete();
+      }
+    }
+    return res;
+  }
 }
+
 
 
 

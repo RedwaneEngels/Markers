@@ -5,11 +5,11 @@ redwane.engels.etu@univ-lille.fr, angel.hely.etu@univ-lille.fr
 
 ### Réalisé
  
-préciser ce qui n'a pas été fait et/ou préciser les bugs qui subsistent
+Tout est fait et est fonctionnel
 
 ### Difficultés rencontrées
 
-(préciser "aucune" si c'est le cas; sinon : points difficiles, points à éclaircir sur le sujet ou sur une notion particulière du cours, etc)
+Exercice 5 Question 1 : Cela nous a pris un peu plus de temps mais tout était clair.
 
 ---
 ## Travail 02 :
