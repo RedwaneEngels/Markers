@@ -57,11 +57,25 @@ const QuadTest = () => {
   q.draw2D(context, "red");
 }
 
+const QuadTracing = () => {
+  const canvas = document.getElementById("extracted1");
+  const context = canvas.getContext("2d");
+  canvas.width = G.captureSource.captureElt.width;
+  canvas.height = G.captureSource.captureElt.height;
+  context.drawImage(G.captureSource.captureElt,0,0,G.captureSource.captureElt.width,G.captureSource.captureElt.height);
+  let quads = Recognizer.recognizeMarker(canvas);
+  for (let i = 0; i < quads.length; i++ ) {
+    let quad = quads[i];
+    quad.draw2D(context, "red");
+  }
+}
+
 // mainLoop (copy the capture to the source image then the source image is analyzed)
 const mainLoop=() => {
   G.captureSource.capture2Source();
   G.markerManager.updateFromCanvas(G.captureSource.sourceCtx.canvas);
-  QuadTest();
+  // QuadTest();
+  QuadTracing();
   window.requestAnimationFrame(mainLoop);
 }
 

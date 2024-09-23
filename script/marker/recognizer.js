@@ -1,3 +1,4 @@
+import Quad from "./quad.js";
 
 // recognize all markers in a canvas
 export default class Recognizer {
@@ -25,6 +26,7 @@ export default class Recognizer {
       let viewCnt = src.clone();
       cv.drawContours(viewCnt,candidate,-1,new cv.Scalar(255,0,0,255),2,cv.LINE_4);
 
+      let quads = Recognizer.getQuads(candidate, dst);
       
       cv.imshow("dstcv2",viewCnt);
       cv.imshow("dstcv1",dst); // feedback : draw dst in canvas dstcv1
@@ -33,8 +35,7 @@ export default class Recognizer {
       dst.delete();
       viewCnt.delete();
       candidate.delete();
-
-      return res;
+      return quads;
  
   }
 
@@ -53,7 +54,21 @@ export default class Recognizer {
     }
     return res;
   }
+
+  // in : candidate = list of contour candidate 
+  // in : src = OpenCV image of cv.Mat type 
+  static getQuads(candidate, src) {
+    let quads = [];
+    for (let i = 0; i < candidate.size(); i++) {
+      let contour = candidate.get(i);
+      let quad = new Quad();
+      quad.setFromWindowCoord({with : src.size().width, height : src.size().height}, contour.data32S);
+      quads.push(quad)
+    }
+    return quads
+  }
 }
+
 
 
 
