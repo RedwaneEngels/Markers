@@ -34,8 +34,6 @@ export default class Quad { // 2D quad
       let yp = ((1 - this.ndc[i]) * s.height) / 2;
       res.push(xp, yp);
     }
-    console.log(this.ndc);
-    console.log(res);
     return res;
  }
 

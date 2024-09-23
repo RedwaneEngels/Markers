@@ -46,19 +46,22 @@ const initializeDemo1=()=>{
 
 }
 
+const QuadTest = () => {
+  const q = new Quad();
+  const canvas = document.getElementById("extracted1");
+  const context = canvas.getContext("2d");
+  canvas.width = G.captureSource.captureElt.width;
+  canvas.height = G.captureSource.captureElt.height;
+  context.drawImage(G.captureSource.captureElt,0,0,G.captureSource.captureElt.width,G.captureSource.captureElt.height);
+  q.setFromWindowCoord({width : G.captureSource.captureElt.width, height: G.captureSource.captureElt.height}, [0, 0, 300, 100, 300, 20, 100, 20]);
+  q.draw2D(context, "red");
+}
+
 // mainLoop (copy the capture to the source image then the source image is analyzed)
 const mainLoop=() => {
   G.captureSource.capture2Source();
   G.markerManager.updateFromCanvas(G.captureSource.sourceCtx.canvas);
-
-  const q = new Quad();
-  const canvas = document.getElementById("extracted1");
-  const context = canvas.getContext("2d");
-  context.drawImage(G.captureSource.captureElt,0,0,G.captureSource.captureElt.width,G.captureSource.captureElt.height);
-  q.setFromWindowCoord({width : G.captureSource.captureElt.width, height: G.captureSource.captureElt.height}, [100, 100, 300, 100, 300, 20, 100, 20]);
-  q.draw2D(context, "red");
-  console.log(G.captureSource.captureElt.width, G.captureSource.captureElt.height)
-
+  QuadTest();
   window.requestAnimationFrame(mainLoop);
 }
 
