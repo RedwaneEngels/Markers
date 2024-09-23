@@ -8,6 +8,8 @@ import G from './global.js';
  
 import * as THREE from '../lib/three/build/three.module.js';
 
+import Quad  from './marker/quad.js';
+
 
 /**
  * main (loading, launch) 
@@ -36,8 +38,7 @@ const initialize=()=>{
   initializeDemo1();
   const canvas = document.getElementById("extracted0");
   const context = canvas.getContext("2d");
-  console.log(G);
-  context.drawImage(G.captureSource.captureElt,0,0,canvas.width,canvas.height);
+  context.drawImage(G.captureSource.captureElt,0,0,G.captureSource.captureElt.width,G.captureSource.captureElt.height);
 }
 
 // specific initialization for a demonstration
@@ -49,6 +50,15 @@ const initializeDemo1=()=>{
 const mainLoop=() => {
   G.captureSource.capture2Source();
   G.markerManager.updateFromCanvas(G.captureSource.sourceCtx.canvas);
+
+  const q = new Quad();
+  const canvas = document.getElementById("extracted1");
+  const context = canvas.getContext("2d");
+  context.drawImage(G.captureSource.captureElt,0,0,G.captureSource.captureElt.width,G.captureSource.captureElt.height);
+  q.setFromWindowCoord({width : G.captureSource.captureElt.width, height: G.captureSource.captureElt.height}, [100, 100, 300, 100, 300, 20, 100, 20]);
+  q.draw2D(context, "red");
+  console.log(G.captureSource.captureElt.width, G.captureSource.captureElt.height)
+
   window.requestAnimationFrame(mainLoop);
 }
 
