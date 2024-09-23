@@ -48,8 +48,10 @@ export default class Quad { // 2D quad
     for (let i = 2; i < coordinatesWindow.length; i += 2) {
       ctx.lineTo(coordinatesWindow[i], coordinatesWindow[i + 1]);
     }
-    ctx.fillStyle = color;
-    ctx.fill();
+    ctx.lineTo(coordinatesWindow[0], coordinatesWindow[1]);
+    ctx.lineWidth = 3;
+    ctx.strokeStyle = color;
+    ctx.stroke();
   }
 }
 

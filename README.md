@@ -27,7 +27,23 @@ Exercice 5 Question 1 : Cela nous a pris un peu plus de temps mais tout était c
 ---
 ## Travail 02 :
 
-(idem)
+### Réalisé
+ 
+
+
+
+#### Exo 2 Question 6 tracé Quad 
+
+##### Avec OpenCV en haut/ Avec notre Quad en bas 
+
+![](./snapshot/QuadVSOpenCV.png)
+
+#### Exo 3 
+
+![](./snapshot/extractedMarker.png)
+
+### Difficultés rencontrées
+
 
 ---
 ## Travail etc :

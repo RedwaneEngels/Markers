@@ -36,7 +36,7 @@ const start=()=> {
 const initialize=()=>{
   G.initGlobal();
   initializeDemo1();
-  const canvas = document.getElementById("extracted0");
+  const canvas = document.getElementById("canva1");
   const context = canvas.getContext("2d");
   context.drawImage(G.captureSource.captureElt,0,0,G.captureSource.captureElt.width,G.captureSource.captureElt.height);
 }
@@ -48,7 +48,7 @@ const initializeDemo1=()=>{
 
 const QuadTest = () => {
   const q = new Quad();
-  const canvas = document.getElementById("extracted1");
+  const canvas = document.getElementById("canva2");
   const context = canvas.getContext("2d");
   canvas.width = G.captureSource.captureElt.width;
   canvas.height = G.captureSource.captureElt.height;
@@ -58,7 +58,7 @@ const QuadTest = () => {
 }
 
 const QuadTracing = () => {
-  const canvas = document.getElementById("extracted1");
+  const canvas = document.getElementById("canva2");
   const context = canvas.getContext("2d");
   canvas.width = G.captureSource.captureElt.width;
   canvas.height = G.captureSource.captureElt.height;
