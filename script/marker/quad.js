@@ -1,7 +1,7 @@
 
 export default class Quad { // 2D quad
-  constructor() {
-    this.t=[0,0,1,0,1,1,0,1]; // [x0,y0,x1,y1,x2,y2,x3,y3] = the 4 corners of the quad
+  constructor(coordinatesWindow) {
+    this.t=coordinatesWindow; // [x0,y0,x1,y1,x2,y2,x3,y3] = the 4 corners of the quad (8 coordinates pixels)
     this.ndc = []; // Normalized Device Coordinate
   }
   
@@ -10,14 +10,16 @@ export default class Quad { // 2D quad
   }
 
   // in : s {width:... ,height:...} : image width and height 
-  // in : t [x0,y0,x1,y1,x2,y2,x3,y3] : 8 coordinates pixels
   // return an array of 8 values : coordinates of the square in normalized device coordinate 
-  setFromWindowCoord(s,t) {
+  setFromWindowCoord(s) {
+    if (!this.isCorrectOrderVertice(this.t)) {
+      this.t = this.changeOrderVertice()
+    }
     let res = [];
-    for (let i = 0; i < t.length; i ++) {
-      let x = ((2 * t[i]) / s.width )- 1;
+    for (let i = 0; i < this.t.length; i ++) {
+      let x = ((2 * this.t[i]) / s.width )- 1;
       i++;
-      let y = 1 - ((2 * t[i]) / s.height) ;
+      let y = 1 - ((2 * this.t[i]) / s.height) ;
       res.push(x, y);
     }
     this.ndc = res;
@@ -42,16 +44,30 @@ export default class Quad { // 2D quad
   draw2D(ctx,color) {
     // the coordinates in this.t are in normalized coordinates => convert them with this.toWindowCoord for drawing 
     // ctx.canvas.width and ctx.canvas.height give the dimension of the canvas
-    const coordinatesWindow = this.toWindowCoord({width : ctx.canvas.width, height : ctx.canvas.height});
     ctx.beginPath();
-    ctx.moveTo(coordinatesWindow[0], coordinatesWindow[1]);
-    for (let i = 2; i < coordinatesWindow.length; i += 2) {
-      ctx.lineTo(coordinatesWindow[i], coordinatesWindow[i + 1]);
+    ctx.moveTo(this.t[0], this.t[1]);
+    for (let i = 2; i < this.t.length; i += 2) {
+      ctx.lineTo(this.t[i], this.t[i + 1]);
     }
-    ctx.lineTo(coordinatesWindow[0], coordinatesWindow[1]);
+    ctx.lineTo(this.t[0], this.t[1]);
     ctx.lineWidth = 3;
     ctx.strokeStyle = color;
     ctx.stroke();
+  }
+
+  isCorrectOrderVertice(coordinatesWindow) {
+    let d1 = [coordinatesWindow[2] - coordinatesWindow[0], coordinatesWindow[3] - coordinatesWindow[1]];
+    let d2 = [coordinatesWindow[4] - coordinatesWindow[2], coordinatesWindow[5] - coordinatesWindow[3]];
+    return d1[0] * d2[1] - d1[1] * d2[0] > 0;
+  }
+
+  changeOrderVertice() {
+    let temp = [this.t[2], this.t[3]];
+    this.t[2] = this.t[6];
+    this.t[3] = this.t[7];
+    this.t[6] = temp[0];
+    this.t[7] = temp[1];
+    return this.t
   }
 }
 

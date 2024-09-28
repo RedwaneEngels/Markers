@@ -26,31 +26,33 @@ export default class Recognizer {
       let viewCnt = src.clone();
       cv.drawContours(viewCnt,candidate,-1,new cv.Scalar(255,0,0,255),2,cv.LINE_4);
 
-      let quads = Recognizer.getQuads(candidate, dst);
-
-      let display = Recognizer.extractImage(quads[0],src);
-      cv.imshow("extracted0",display);
-      cv.cvtColor(display, display, cv.COLOR_RGBA2GRAY);
-      cv.threshold(display, display, 100, 255, cv.THRESH_BINARY); 
-
-    
-      cv.imshow("extracted1",display);
-
-      const cvs = document.getElementById("extracted2");
-      const ctx = cvs.getContext('2d');
-      let m = new MarkerCode();
-      m.fromImg(display, ctx);
-
       cv.imshow("dstcv2",viewCnt);
       cv.imshow("dstcv1",dst); // feedback : draw dst in canvas dstcv1
 
-      // delete **all** cv data : do not forget to delete each useless cv data
-      src.delete(); 
-      dst.delete();
-      viewCnt.delete();
-      candidate.delete();
-      display.delete();
-      return quads;
+      // Quad Part
+      let quads = Recognizer.getQuads(candidate, dst);
+      if (quads.length > 0) {
+        let display = Recognizer.extractImage(quads[0],src);
+        cv.imshow("extracted0",display);
+        cv.cvtColor(display, display, cv.COLOR_RGBA2GRAY);
+        cv.threshold(display, display, 100, 255, cv.THRESH_BINARY); 
+
+    
+        cv.imshow("extracted1",display);
+
+        const cvs = document.getElementById("extracted2");
+        const ctx = cvs.getContext('2d');
+        let m = new MarkerCode();
+        m.fromImg(display, ctx);
+
+        display.delete();
+    }
+    // delete **all** cv data : do not forget to delete each useless cv data
+    src.delete(); 
+    dst.delete();
+    viewCnt.delete();
+    candidate.delete();
+    return quads
  
   }
 
@@ -76,14 +78,14 @@ export default class Recognizer {
     let quads = [];
     for (let i = 0; i < candidate.size(); i++) {
       let contour = candidate.get(i);
-      let quad = new Quad();
-      quad.setFromWindowCoord({width : src.size().width, height : src.size().height}, contour.data32S);
+      let quad = new Quad(contour.data32S);
+      quad.setFromWindowCoord({width : src.size().width, height : src.size().height});
       quads.push(quad)
     }
     return quads
   }
   static extractImage(quad,image) {
-    let quadSrc = cv.matFromArray(4,1, cv.CV_32FC2, quad.toWindowCoord({width : image.size().width, height : image.size().height}));
+    let quadSrc = cv.matFromArray(4,1, cv.CV_32FC2, quad.t);
     let quadDst = cv.matFromArray(4,1, cv.CV_32FC2,[0, 0, 100, 0, 100, 100, 0, 100] );
     let transform = cv.getPerspectiveTransform(quadSrc,quadDst);
     let transformImage = new cv.Mat();

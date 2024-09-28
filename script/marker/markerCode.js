@@ -13,7 +13,6 @@ export default class MarkerCode {
         let centerX = stepX/2.0;
         let centerY = stepY/2.0;
 
-        let square=0;
         for(let y=0;y<7; ++y){
             centerX=stepX/2.0;
             let squares = []
@@ -32,8 +31,7 @@ export default class MarkerCode {
                 if (valueSquare!=0) return false;
                 }
                 else {
-                squares[square]=valueSquare;
-                square+=1;
+                squares.push(valueSquare);
                 }
             centerX+=stepX;
             }
@@ -42,25 +40,61 @@ export default class MarkerCode {
             }
         centerY+=stepY;
         }
-    this.drawMarker(ctx, src)
+    this.drawMarker(ctx)
     return true;
     }
-    drawMarker(ctx, src){
-        let stepX = src.cols/7.0;
-        let stepY = src.rows/7.0;
-
+    drawMarker(ctx){
+        let stepX = 0;
+        let stepY = 0;
         ctx.beginPath();
-        for(let y=0;y<5; ++y){
+        for(let y=0;y<7; y++){
             
-            for(let x=0;x<5; ++x){
-                if  (this.m[y][x] ==0) {ctx.fillStyle = "black" }
-                else {ctx.fillStyle = "white"}
-                ctx.fillRect(stepX,stepY,8,8);
-                stepX += 2;
+            for(let x=0;x<7; x++){
+                if (x == 0 || x == 6 || y == 0 || y == 6) {
+                    ctx.fillStyle = "black"
+                }
+                else {     
+                     if  (this.m[y - 1][x - 1] ==0) {ctx.fillStyle = "black" }
+                    else {ctx.fillStyle = "white"
+                    }
+                }
+            ctx.fillRect(stepX,stepY,20,20);
+            ctx.strokeStyle = 'red'
+            ctx.strokeRect(stepX,stepY,20,20);
+            stepX += 20;
                 
             }
-            stepY +=2;
+            stepY +=20;
             stepX =0;
         }
     }
+
+      // @return : {id : ..., dist : ...} : the nearest marker id at distance dist of this.m grid
+    nearestId() {
+        let patterns = [ [1,0,0,0,0], [1,0,1,1,1], [0,1,0,0,1], [0,1,1,1,0] ] // or [16, 23, 9, 14] or ... // the 4 possible values of a row
+        let markerId=0; // computed id
+        let dTot=0;     // total distance for the 5 rows
+        for (let i = 0 ; i < this.m.length; i++) {
+            let line = this.m[i];
+            let minDist = Math.min(this.calculateDist(line, patterns[0]),
+                                   this.calculateDist(line, patterns[1]),
+                                   this.calculateDist(line, patterns[2]),
+                                   this.calculateDist(line, patterns[3]));
+            markerId = minDist * Math.pow(4, this.m.length - (i + 1));
+            dTot += minDist;
+        }
+
+    return {id:markerId,distance:dTot}
+  }
+  // in : line -> a line in the marker size = 5 
+  // in : pattern -> one of 4 possible patterns for a line of a marker
+  calculateDist(line, pattern) {
+    let dist = 0;
+    for (let i = 0; i < line.length; i++) {
+        if (line[i] != pattern[i]) {
+            dist += 1;
+        }
+    } 
+    return dist
+  }
 }

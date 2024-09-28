@@ -41,6 +41,12 @@ Exercice 5 Question 1 : Cela nous a pris un peu plus de temps mais tout était c
 #### Exo 3 
 
 ![](./snapshot/extractedMarker.png)
+![](./snapshot/extractedMarkerLine.png)
+
+#### Exo 5 
+
+![Question 2](./snapshot/markerSensSwitched.png)
+<span>Question 2</span>
 
 ### Difficultés rencontrées
 
