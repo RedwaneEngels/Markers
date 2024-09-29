@@ -2,6 +2,7 @@ export default class MarkerCode {
     // grid of 5x5 values of a marker : 0 (black) or 1 (white)
     constructor() {
       this.m=[]; // array of 25 values (5x5 values : first line = 5 first values, ...)
+      this.rotation = 0;
     }
      // set this.m from an image (should be an extracted image from a quad)
     // @in : src(cv.Mat) : image (extracted from a quad)
@@ -76,14 +77,14 @@ export default class MarkerCode {
         let dTot=0;     // total distance for the 5 rows
         for (let i = 0 ; i < this.m.length; i++) {
             let line = this.m[i];
-            let minDist = Math.min(this.calculateDist(line, patterns[0]),
-                                   this.calculateDist(line, patterns[1]),
-                                   this.calculateDist(line, patterns[2]),
-                                   this.calculateDist(line, patterns[3]));
-            markerId = minDist * Math.pow(4, this.m.length - (i + 1));
+            let dists = [this.calculateDist(line, patterns[0]),
+                         this.calculateDist(line, patterns[1]),
+                         this.calculateDist(line, patterns[2]),
+                         this.calculateDist(line, patterns[3])];
+            let minDist = Math.min(...dists);
+            markerId += dists.indexOf(minDist) * Math.pow(4, this.m.length - (i + 1));
             dTot += minDist;
         }
-
     return {id:markerId,distance:dTot}
   }
   // in : line -> a line in the marker size = 5 
@@ -97,4 +98,35 @@ export default class MarkerCode {
     } 
     return dist
   }
+
+  rotate() {
+    const res = Array.from({ length: this.m.length }, () => Array(this.m.length).fill(0));;
+    for (let i = 0; i < this.m.length; i++) {
+        for (let j = 0; j < this.m.length; j++) {
+            res[j][this.m.length - 1 - i] = this.m[i][j];
+        }
+    }
+
+    return res;
+  }
+
+  getId() {
+    const temp = this.m; 
+    let nID = this.nearestId()
+    const ids = [];
+    const dsts = [];
+    ids.push(nID.id);
+    dsts.push(nID.distance);
+    for(let i = 1; i <= 3; i++ ) {
+        this.m = this.rotate()
+        nID = this.nearestId()
+        ids.push(nID.id);
+        dsts.push(nID.distance);
+    }
+    this.m = temp;
+    const min = Math.min(...dsts);
+    this.rotation = dsts.indexOf(min)
+    return ids[this.rotation];
+  }
+
 }

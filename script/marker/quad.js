@@ -12,9 +12,6 @@ export default class Quad { // 2D quad
   // in : s {width:... ,height:...} : image width and height 
   // return an array of 8 values : coordinates of the square in normalized device coordinate 
   setFromWindowCoord(s) {
-    if (!this.isCorrectOrderVertice(this.t)) {
-      this.t = this.changeOrderVertice()
-    }
     let res = [];
     for (let i = 0; i < this.t.length; i ++) {
       let x = ((2 * this.t[i]) / s.width )- 1;
@@ -53,6 +50,13 @@ export default class Quad { // 2D quad
     ctx.lineWidth = 3;
     ctx.strokeStyle = color;
     ctx.stroke();
+
+    // yellow square
+    ctx.beginPath();
+    ctx.fillStyle = 'yellow'
+    ctx.strokeStyle = 'yellow';
+    ctx.rect(this.t[0], this.t[1], 3, 3);
+    ctx.fill();
   }
 
   isCorrectOrderVertice(coordinatesWindow) {
@@ -68,6 +72,13 @@ export default class Quad { // 2D quad
     this.t[6] = temp[0];
     this.t[7] = temp[1];
     return this.t
+  }
+
+  rotateQuad(rotation) {
+    for (let i = 0; i < rotation ; i++) {
+      this.t.unshift(this.t.pop());
+      this.t.unshift(this.t.pop());
+    }
   }
 }
 

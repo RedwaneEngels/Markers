@@ -32,21 +32,41 @@ export default class Recognizer {
       // Quad Part
       let quads = Recognizer.getQuads(candidate, dst);
       if (quads.length > 0) {
-        let display = Recognizer.extractImage(quads[0],src);
-        cv.imshow("extracted0",display);
-        cv.cvtColor(display, display, cv.COLOR_RGBA2GRAY);
-        cv.threshold(display, display, 100, 255, cv.THRESH_BINARY); 
+      let display = Recognizer.extractImage(quads[0],src);
+      cv.imshow("extracted0",display);
+      cv.cvtColor(display, display, cv.COLOR_RGBA2GRAY);
+      cv.threshold(display, display, 100, 255, cv.THRESH_BINARY); 
+
+  
+      cv.imshow("extracted1",display);
+
+      const cvs = document.getElementById("code0");
+      const ctx = cvs.getContext('2d');
+      let m = new MarkerCode();
+      m.fromImg(display, ctx);
+      m.getId()
+
+      display.delete();
+    }
+  //     if (quads.length > 0) {
+  //     quads.forEach((quad, index) =>  {
+  //       let display = Recognizer.extractImage(quad,src);
+  //       // cv.imshow("extracted" + index,display);
+  //       cv.cvtColor(display, display, cv.COLOR_RGBA2GRAY);
+  //       cv.threshold(display, display, 100, 255, cv.THRESH_BINARY); 
 
     
-        cv.imshow("extracted1",display);
+  //       cv.imshow("extracted" + index,display);
 
-        const cvs = document.getElementById("extracted2");
-        const ctx = cvs.getContext('2d');
-        let m = new MarkerCode();
-        m.fromImg(display, ctx);
+  //       const cvs = document.getElementById("code" + index);
+  //       const ctx = cvs.getContext('2d');
+  //       let m = new MarkerCode();
+  //       m.fromImg(display, ctx);
+  //       m.getId()
 
-        display.delete();
-    }
+  //       display.delete();
+  //   })
+  // }
     // delete **all** cv data : do not forget to delete each useless cv data
     src.delete(); 
     dst.delete();
@@ -79,6 +99,9 @@ export default class Recognizer {
     for (let i = 0; i < candidate.size(); i++) {
       let contour = candidate.get(i);
       let quad = new Quad(contour.data32S);
+      if (!quad.isCorrectOrderVertice(quad.t)) {
+        quad.changeOrderVertice()
+      }
       quad.setFromWindowCoord({width : src.size().width, height : src.size().height});
       quads.push(quad)
     }

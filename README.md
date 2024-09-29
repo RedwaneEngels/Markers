@@ -51,6 +51,8 @@ Exercice 5 Question 1 : Cela nous a pris un peu plus de temps mais tout était c
 ### Difficultés rencontrées
 
 
+diffuclté sur la gestion des quads pendant une vidéo 
+
 ---
 ## Travail etc :
 
