@@ -19,7 +19,7 @@ import Quad  from './marker/quad.js';
 const main=()=> {
   // waiting for openCV loading and stream setup
   // then call the function start if ok (start can be considered as the application entry point)
-  G.captureSource = new CaptureSource('capture','source','fixedImage'); // id capture, id source, 'fixedImage' | 'webcam' | 'video'
+  G.captureSource = new CaptureSource('capture','source','video'); // id capture, id source, 'fixedImage' | 'webcam' | 'video'
   G.captureSource.initializeCapture().then(start);
   
 }
@@ -60,9 +60,9 @@ const QuadTest = () => {
 const QuadTracing = () => {
   const canvas = document.getElementById("canva2");
   const context = canvas.getContext("2d");
-  canvas.width = G.captureSource.captureElt.width;
-  canvas.height = G.captureSource.captureElt.height;
-  context.drawImage(G.captureSource.captureElt,0,0,G.captureSource.captureElt.width,G.captureSource.captureElt.height);
+  // canvas.width = G.captureSource.captureElt.width;
+  // canvas.height = G.captureSource.captureElt.height;
+  context.drawImage(G.captureSource.captureElt,0,0,canvas.width,canvas.height);
   let quads = Recognizer.recognizeMarker(canvas);
   for (let i = 0; i < quads.length; i++ ) {
     let quad = quads[i];
