@@ -124,7 +124,8 @@ export default class MarkerCode {
     }
     this.m = temp;
     const min = Math.min(...dsts);
-    this.rotation = dsts.indexOf(min)
+    this.rotation = dsts.indexOf(min);
+    
     return ids[this.rotation];
   }
 

@@ -1,7 +1,7 @@
 
 export default class Quad { // 2D quad
   constructor(coordinatesWindow) {
-    this.t= Array.prototype.slice.call(coordinatesWindow); // [x0,y0,x1,y1,x2,y2,x3,y3] = the 4 corners of the quad (8 coordinates pixels)
+    this.t=coordinatesWindow; // [x0,y0,x1,y1,x2,y2,x3,y3] = the 4 corners of the quad (8 coordinates pixels)
     this.ndc = []; // Normalized Device Coordinate
   }
   

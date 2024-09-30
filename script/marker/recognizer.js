@@ -33,6 +33,7 @@ export default class Recognizer {
       let quads = Recognizer.getQuads(candidate, dst);
       let ids = new Map();
       quads.forEach((quad, index) => {
+      // console.log(index)
       let display = Recognizer.extractImage(quad,src);
       cv.cvtColor(display, display, cv.COLOR_RGBA2GRAY);
       cv.threshold(display, display, 100, 255, cv.THRESH_BINARY); 
@@ -48,9 +49,7 @@ export default class Recognizer {
 
       if (correct) {
         m.drawMarker(ctx);
-        m.getId()
-        quad.rotateQuad(m.rotation)
-        ids.set('id' + index, quad);
+        ids.set('id' + index,quad);
       }
     }
       display.delete();
@@ -61,9 +60,7 @@ export default class Recognizer {
     dst.delete();
     viewCnt.delete();
     candidate.delete();
-
-    // Recognizer.QuadTracing(quads)
-    return quads
+    return ids
  
   }
 
@@ -73,7 +70,7 @@ export default class Recognizer {
     for(let i=0; i<allContour.size();i++) {
       let cnt=allContour.get(i);
       let tmp = new cv.Mat();
-      cv.approxPolyDP(cnt,tmp,10,true);
+      cv.approxPolyDP(cnt,tmp,3,true);
       if(tmp.size().height==4){
         res.push_back(tmp);
         tmp.delete();
@@ -108,18 +105,6 @@ export default class Recognizer {
     quadDst.delete();
     transform.delete();
     return transformImage;
-  }
-
-  static QuadTracing (quads) {
-    const canvas = document.getElementById("canva1");
-    const context = canvas.getContext("2d");
-    // canvas.width = G.captureSource.captureElt.width;
-    // canvas.height = G.captureSource.captureElt.height;
-    context.drawImage(G.captureSource.captureElt,0,0,canvas.width,canvas.height);
-    for (let i = 1; i < quads.length; i++ ) {
-      let quad = quads[i];
-      quad.draw2D(context, "red");
-    }
   }
 }
 
