@@ -4,6 +4,7 @@ export default class Marker {
   constructor(id) {
     this.id=id;            // id of the marker
     this.quad=new Quad();  // last known quad (position of the 4 corners) in the image; Marker is the owner
+    this.isvisible = false;
   }
 }
 

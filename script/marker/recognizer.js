@@ -31,7 +31,7 @@ export default class Recognizer {
 
       // Quad Part
       let quads = Recognizer.getQuads(candidate, dst);
-      let ids = new Map();
+      let ids = {};
       quads.forEach((quad, index) => {
       let display = Recognizer.extractImage(quad,src);
       cv.cvtColor(display, display, cv.COLOR_RGBA2GRAY);
@@ -48,7 +48,7 @@ export default class Recognizer {
 
       if (correct) {
         m.drawMarker(ctx);
-        ids.set(m.getId(),quad);
+        ids[m.getId()] = quad;
         quad.rotateQuad(m.rotation);
 
       }

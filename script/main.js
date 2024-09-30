@@ -36,14 +36,14 @@ const start=()=> {
 const initialize=()=>{
   G.initGlobal();
   initializeDemo1();
+
+  G.markerManager.addMarker(609)
   const canvas = document.getElementById("canva1");
   const context = canvas.getContext("2d");
   context.drawImage(G.captureSource.captureElt,0,0,canvas.width,canvas.height);
-  let markers = Recognizer.recognizeMarker(canvas)
-  let ids = Array.from(markers.keys());
-  ids.forEach(id => G.markerManager.addMarker(id));
-  G.markerManager.updateFromCanvas(canvas)
-  G.markerManager.draw(context);
+  Recognizer.recognizeMarker(canvas)
+  G.markerManager.updateFromCanvas(canvas);
+  G.markerManager.draw(context)
 }
 
 // specific initialization for a demonstration
@@ -81,6 +81,7 @@ const QuadTracing = () => {
 const mainLoop=() => {
   G.captureSource.capture2Source();
   G.markerManager.updateFromCanvas(G.captureSource.sourceCtx.canvas);
+  // QuadTracing()
   window.requestAnimationFrame(mainLoop);
 }
 

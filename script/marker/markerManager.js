@@ -19,23 +19,34 @@ export default class MarkerManager {
   updateFromCanvas(sourceCanvas) {
     // recognition
     let markerQuad = Recognizer.recognizeMarker(sourceCanvas); // get all recognized id markers in the image with their corresponding quad {id1 : quad1, id2 : quad2, ...}
+    for (let id in this.all) {
+      this.all[id].isVisible = false;
+    }
     this.updateFromRecognized(markerQuad);             // update all registered markers from the recognized markers
   }
 
   // update all markers from a list of recognized quads
   // in : allRecognized = all quads {id1 : quad1, id2 : quad2, ...} 
   updateFromRecognized(allRecognized) {
-    let k = Array.from(allRecognized.keys());
-    for (let i = 0; i < k.length; i++) {
-      if (this.all[k[i]]) {
-        this.all[k[i]].quad = allRecognized.get(k[i]);
+    const canvas = document.getElementById("canva1");
+    const context = canvas.getContext("2d");
+    const src = document.getElementById('source');
+    context.drawImage(src,0,0);
+    for (let id in allRecognized) {
+      if (!(id in this.all)) {
+        this.addMarker(id);
       }
+      this.all[id].quad = allRecognized[id];
+      this.all[id].isVisible = true
     }
+    this.draw(context);
   }
 
   draw(ctx) {
     for (const id in this.all) {
-      this.all[id].quad.draw2D(ctx, 'red');
+      if (this.all[id].isVisible){
+        this.all[id].quad.draw2D(ctx, 'red');
+      }
     }
   }
 
