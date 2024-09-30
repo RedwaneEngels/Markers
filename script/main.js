@@ -61,7 +61,7 @@ const QuadTracing = () => {
   // canvas.height = G.captureSource.captureElt.height;
   context.drawImage(G.captureSource.captureElt,0,0,canvas.width,canvas.height);
   let quads = Recognizer.recognizeMarker(canvas);
-  for (let i = 0; i < quads.length; i++ ) {
+  for (let i = 1; i < quads.length; i++ ) {
     let quad = quads[i];
     quad.draw2D(context, "red");
   }
