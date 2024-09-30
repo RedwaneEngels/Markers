@@ -1,7 +1,7 @@
 
 export default class Quad { // 2D quad
-  constructor(coordinatesWindow) {
-    this.t=coordinatesWindow; // [x0,y0,x1,y1,x2,y2,x3,y3] = the 4 corners of the quad (8 coordinates pixels)
+  constructor() {
+    this.t= []; // [x0,y0,x1,y1,x2,y2,x3,y3] = the 4 corners of the quad (8 coordinates pixels)
     this.ndc = []; // Normalized Device Coordinate
   }
   
@@ -9,9 +9,11 @@ export default class Quad { // 2D quad
     q.forEach((value,index)=>this.t[index]=value); // DO NOT USE map : do not create a new array; Quad is the owner of t
   }
 
+  // [x0,y0,x1,y1,x2,y2,x3,y3] 8 coordinates pixels
   // in : s {width:... ,height:...} : image width and height 
   // return an array of 8 values : coordinates of the square in normalized device coordinate 
-  setFromWindowCoord(s) {
+  setFromWindowCoord(s, t) {
+    this.t = Array.prototype.slice.call(t)
     let res = [];
     for (let i = 0; i < this.t.length; i ++) {
       let x = ((2 * this.t[i]) / s.width )- 1;

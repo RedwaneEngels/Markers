@@ -25,6 +25,18 @@ export default class MarkerManager {
   // update all markers from a list of recognized quads
   // in : allRecognized = all quads {id1 : quad1, id2 : quad2, ...} 
   updateFromRecognized(allRecognized) {
+    let k = Array.from(allRecognized.keys());
+    for (let i = 0; i < k.length; i++) {
+      if (this.all[k[i]]) {
+        this.all[k[i]].quad = allRecognized.get(k[i]);
+      }
+    }
+  }
+
+  draw(ctx) {
+    for (const id in this.all) {
+      this.all[id].quad.draw2D(ctx, 'red');
+    }
   }
 
 }

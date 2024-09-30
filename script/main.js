@@ -19,7 +19,7 @@ import Quad  from './marker/quad.js';
 const main=()=> {
   // waiting for openCV loading and stream setup
   // then call the function start if ok (start can be considered as the application entry point)
-  G.captureSource = new CaptureSource('capture','source','fixedImage'); // id capture, id source, 'fixedImage' | 'webcam' | 'video'
+  G.captureSource = new CaptureSource('capture','source','video'); // id capture, id source, 'fixedImage' | 'webcam' | 'video'
   G.captureSource.initializeCapture().then(start);
   
 }
@@ -36,6 +36,14 @@ const start=()=> {
 const initialize=()=>{
   G.initGlobal();
   initializeDemo1();
+  const canvas = document.getElementById("canva1");
+  const context = canvas.getContext("2d");
+  context.drawImage(G.captureSource.captureElt,0,0,canvas.width,canvas.height);
+  let markers = Recognizer.recognizeMarker(canvas)
+  let ids = Array.from(markers.keys());
+  ids.forEach(id => G.markerManager.addMarker(id));
+  G.markerManager.updateFromCanvas(canvas)
+  G.markerManager.draw(context);
 }
 
 // specific initialization for a demonstration
@@ -60,25 +68,19 @@ const QuadTracing = () => {
   // canvas.width = G.captureSource.captureElt.width;
   // canvas.height = G.captureSource.captureElt.height;
   context.drawImage(G.captureSource.captureElt,0,0,canvas.width,canvas.height);
-  let quads = Recognizer.recognizeMarker(canvas);
-  console.log(quads.size);
-  for (let i = 0; i < quads.size; i++){
-    let quad = quads.get("id"+i);
-    console.log(quad);
-    quad.draw2D(context,"red");
+  let quads = Array.from(Recognizer.recognizeMarker(canvas).values());
+  for (let i = 0; i < quads.length; i++){
+    let quad = quads[i];
+    if (quad) {
+      quad.draw2D(context,"red");
+    }
   }
-  // for (let i = 1; i < quads.length; i++ ) {
-  //   let quad = quads[i];
-  //   quad.draw2D(context, "red");
-  // }
 }
 
 // mainLoop (copy the capture to the source image then the source image is analyzed)
 const mainLoop=() => {
   G.captureSource.capture2Source();
   G.markerManager.updateFromCanvas(G.captureSource.sourceCtx.canvas);
-  // QuadTest();
-  QuadTracing();
   window.requestAnimationFrame(mainLoop);
 }
 

@@ -1,3 +1,4 @@
+import Quad from "./quad.js";
 
 export default class Marker {
   constructor(id) {

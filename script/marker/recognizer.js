@@ -33,7 +33,6 @@ export default class Recognizer {
       let quads = Recognizer.getQuads(candidate, dst);
       let ids = new Map();
       quads.forEach((quad, index) => {
-      // console.log(index)
       let display = Recognizer.extractImage(quad,src);
       cv.cvtColor(display, display, cv.COLOR_RGBA2GRAY);
       cv.threshold(display, display, 100, 255, cv.THRESH_BINARY); 
@@ -49,7 +48,9 @@ export default class Recognizer {
 
       if (correct) {
         m.drawMarker(ctx);
-        ids.set('id' + index,quad);
+        ids.set(m.getId(),quad);
+        quad.rotateQuad(m.rotation);
+
       }
     }
       display.delete();
@@ -86,11 +87,11 @@ export default class Recognizer {
     let quads = [];
     for (let i = 0; i < candidate.size(); i++) {
       let contour = candidate.get(i);
-      let quad = new Quad(contour.data32S);
+      let quad = new Quad();
+      quad.setFromWindowCoord({width : src.size().width, height : src.size().height}, contour.data32S);
       if (!quad.isCorrectOrderVertice(quad.t)) {
         quad.changeOrderVertice()
       }
-      quad.setFromWindowCoord({width : src.size().width, height : src.size().height});
       quads.push(quad)
     }
     return quads
