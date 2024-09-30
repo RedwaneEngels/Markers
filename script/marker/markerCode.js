@@ -7,7 +7,7 @@ export default class MarkerCode {
      // set this.m from an image (should be an extracted image from a quad)
     // @in : src(cv.Mat) : image (extracted from a quad)
     // @return : false if src cant be a candidate marker (bad border, or no black/white bits, ... )
-    fromImg(src, ctx) {
+    fromImg(src) {
         let stepX = src.cols/7.0;
         let stepY = src.rows/7.0;
 
@@ -41,7 +41,6 @@ export default class MarkerCode {
             }
         centerY+=stepY;
         }
-    this.drawMarker(ctx)
     return true;
     }
     drawMarker(ctx){

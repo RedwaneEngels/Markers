@@ -31,48 +31,37 @@ export default class Recognizer {
 
       // Quad Part
       let quads = Recognizer.getQuads(candidate, dst);
-      if (quads.length > 0) {
-      let display = Recognizer.extractImage(quads[0],src);
-      cv.imshow("extracted0",display);
+      let ids = new Map();
+      quads.forEach((quad, index) => {
+      // console.log(index)
+      let display = Recognizer.extractImage(quad,src);
       cv.cvtColor(display, display, cv.COLOR_RGBA2GRAY);
       cv.threshold(display, display, 100, 255, cv.THRESH_BINARY); 
+      if (index < 4) {
+        cv.imshow("extracted" + index,display);
+      
 
-  
-      cv.imshow("extracted1",display);
 
-      const cvs = document.getElementById("code0");
+      const cvs = document.getElementById("code" + index);
       const ctx = cvs.getContext('2d');
       let m = new MarkerCode();
-      m.fromImg(display, ctx);
-      m.getId()
+      let correct = m.fromImg(display);
 
-      display.delete();
+      if (correct) {
+        m.drawMarker(ctx);
+        ids.set('id' + index, m.getId());
+      }
     }
-  //     if (quads.length > 0) {
-  //     quads.forEach((quad, index) =>  {
-  //       let display = Recognizer.extractImage(quad,src);
-  //       // cv.imshow("extracted" + index,display);
-  //       cv.cvtColor(display, display, cv.COLOR_RGBA2GRAY);
-  //       cv.threshold(display, display, 100, 255, cv.THRESH_BINARY); 
-
+      display.delete();
+    })
     
-  //       cv.imshow("extracted" + index,display);
-
-  //       const cvs = document.getElementById("code" + index);
-  //       const ctx = cvs.getContext('2d');
-  //       let m = new MarkerCode();
-  //       m.fromImg(display, ctx);
-  //       m.getId()
-
-  //       display.delete();
-  //   })
-  // }
     // delete **all** cv data : do not forget to delete each useless cv data
     src.delete(); 
     dst.delete();
     viewCnt.delete();
     candidate.delete();
-    return quads
+    // console.log(ids)
+    return ids
  
   }
 
