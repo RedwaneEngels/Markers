@@ -12,6 +12,8 @@ export default class G {
   static camera2D;     // camera 2D (orthographic)
   static renderer;     // THREE.js renderer
   static scene2D;      // 2D scene (THREE.js) : example : texture onto 2D quad (without 3D pose)
+
+  static planenodes = {};
   
   
   // default globals setup
@@ -52,14 +54,25 @@ export default class G {
   }
 
   static update() {
-    for (let i in G.markerManager.all) {
-      if (G.markerManager.all[i].isVisible) {
-        G.image2D = new Image2D(document.getElementById("canva1"))
-        G.image2D.update(G.markerManager.all[i]);
-        G.scene2D.add(G.image2D.planenode);
+    for (const marker of Object.values(G.markerManager.all)) {
+      if (marker.isVisible) {
+        if (!G.planenodes[marker.id]) { 
+          const image2D = new Image2D(document.getElementById("canva1"));
+          image2D.update(marker); 
+          G.planenodes[marker.id] = image2D;
+          G.scene2D.add(G.planenodes[marker.id].planenode); 
+        } else {
+          const existingImage2D = G.planenodes[marker.id]; 
+          existingImage2D.update(marker); 
+        }
+      } else {
+        if (G.planenodes[marker.id]) {
+          G.scene2D.remove(G.planenodes[marker.id].planenode);
+          delete G.planenodes[marker.id]; 
+        }
       }
     }
-    // console.log(G.scene2D)
   }
+  
   
 }
