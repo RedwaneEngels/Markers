@@ -19,15 +19,15 @@ export default class MarkerManager {
   updateFromCanvas(sourceCanvas) {
     // recognition
     let markerQuad = Recognizer.recognizeMarker(sourceCanvas); // get all recognized id markers in the image with their corresponding quad {id1 : quad1, id2 : quad2, ...}
-    for (let id in this.all) {
-      this.all[id].isVisible = false;
-    }
     this.updateFromRecognized(markerQuad);             // update all registered markers from the recognized markers
   }
 
   // update all markers from a list of recognized quads
   // in : allRecognized = all quads {id1 : quad1, id2 : quad2, ...} 
   updateFromRecognized(allRecognized) {
+    for (let id in this.all) {
+      this.all[id].isVisible = false;
+    }
     const canvas = document.getElementById("canva1");
     const context = canvas.getContext("2d");
     const src = document.getElementById('source');
@@ -45,7 +45,16 @@ export default class MarkerManager {
   draw(ctx) {
     for (const id in this.all) {
       if (this.all[id].isVisible){
-        this.all[id].quad.draw2D(ctx, 'red');
+        this.all[id].quad.draw2D(ctx, 'red', true);
+
+        ctx.fillStyle = 'green'
+        let x = (this.all[id].quad.t[0] + this.all[id].quad.t[2] + this.all[id].quad.t[4] + this.all[id].quad.t[6])/4
+        let y = (this.all[id].quad.t[1] + this.all[id].quad.t[3] + this.all[id].quad.t[5] + this.all[id].quad.t[7])/4
+        // let x = this.all[id].quad.t[2] + (this.all[id].quad.t[0] -  this.all[id].quad.t[2])/2;
+        // let y =   this.all[id].quad.t[3] + (this.all[id].quad.t[1] -  this.all[id].quad.t[3])/2;
+        ctx.font = "30px serif";
+        ctx.fillText(id, x, y);
+
       }
     }
   }

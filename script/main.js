@@ -37,13 +37,13 @@ const initialize=()=>{
   G.initGlobal();
   initializeDemo1();
 
-  G.markerManager.addMarker(609)
-  const canvas = document.getElementById("canva1");
-  const context = canvas.getContext("2d");
-  context.drawImage(G.captureSource.captureElt,0,0,canvas.width,canvas.height);
-  Recognizer.recognizeMarker(canvas)
-  G.markerManager.updateFromCanvas(canvas);
-  G.markerManager.draw(context)
+  // G.markerManager.addMarker(609)
+  // const canvas = document.getElementById("canva1");
+  // const context = canvas.getContext("2d");
+  // context.drawImage(G.captureSource.captureElt,0,0,canvas.width,canvas.height);
+  // Recognizer.recognizeMarker(canvas)
+  // G.markerManager.updateFromCanvas(canvas);
+  // G.markerManager.draw(context)
 }
 
 // specific initialization for a demonstration

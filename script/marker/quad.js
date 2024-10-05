@@ -40,7 +40,7 @@ export default class Quad { // 2D quad
 
    // in : ctx : 2d context of a canvas
   // in : color of the quad ('red' for example)
-  draw2D(ctx,color) {
+  draw2D(ctx,color, fill=false) {
     // the coordinates in this.t are in normalized coordinates => convert them with this.toWindowCoord for drawing 
     // ctx.canvas.width and ctx.canvas.height give the dimension of the canvas
     ctx.beginPath();
@@ -52,12 +52,16 @@ export default class Quad { // 2D quad
     ctx.lineWidth = 3;
     ctx.strokeStyle = color;
     ctx.stroke();
+    if (fill) {
+      ctx.fillStyle = color;
+      ctx.fill();
+    }
 
     // yellow square
     ctx.beginPath();
     ctx.fillStyle = 'yellow'
     ctx.strokeStyle = 'yellow';
-    ctx.rect(this.t[0], this.t[1], 3, 3);
+    ctx.rect(this.t[0], this.t[1], 6, 6);
     ctx.fill();
   }
 
