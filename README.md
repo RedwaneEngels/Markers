@@ -29,7 +29,7 @@ Exercice 5 Question 1 : Cela nous a pris un peu plus de temps mais tout était c
 
 ### Réalisé
  
-
+Tout est fait et est fonctionnel
 
 
 #### Exo 2 Question 6 tracé Quad 
@@ -56,5 +56,13 @@ Exercice 5 Question 1 : Cela nous a pris un peu plus de temps mais tout était c
 diffuclté sur la gestion des quads pendant une vidéo 
 
 ---
-## Travail etc :
+## Travail 03 :
+
+### Réalisé
+ 
+#### Exo 2
+
+##### Question 3
+
+l'image apparaît à l'écran car la caméra est centré en 0, 0, 0
 

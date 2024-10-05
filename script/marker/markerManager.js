@@ -50,8 +50,6 @@ export default class MarkerManager {
         ctx.fillStyle = 'green'
         let x = (this.all[id].quad.t[0] + this.all[id].quad.t[2] + this.all[id].quad.t[4] + this.all[id].quad.t[6])/4
         let y = (this.all[id].quad.t[1] + this.all[id].quad.t[3] + this.all[id].quad.t[5] + this.all[id].quad.t[7])/4
-        // let x = this.all[id].quad.t[2] + (this.all[id].quad.t[0] -  this.all[id].quad.t[2])/2;
-        // let y =   this.all[id].quad.t[3] + (this.all[id].quad.t[1] -  this.all[id].quad.t[3])/2;
         ctx.font = "30px serif";
         ctx.fillText(id, x, y);
 
