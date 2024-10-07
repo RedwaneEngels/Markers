@@ -7,6 +7,7 @@ export default class Marker {
     this.isVisible = false;
     this.countNoVisible = 0;
     this.maxNoVisible = 60;
+    this.pos;
   }
 
 

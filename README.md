@@ -53,13 +53,15 @@ Tout est fait et est fonctionnel
 ### Difficultés rencontrées
 
 
-diffuclté sur la gestion des quads pendant une vidéo 
+difficulté sur la gestion des quads pendant une vidéo 
 
 ---
 ## Travail 03 :
 
 ### Réalisé
  
+Tout est fait et est fonctionnel
+
 #### Exo 2
 
 ##### Question 3

@@ -12,7 +12,9 @@ import Quad  from './marker/quad.js';
 import Tool from './tool/tool.js';
 import Image2D from './view/image2D.js';
 import Image21D from './view/Image21D.js';
+import ViewCube from './view3D/viewCube.js';
 
+let tool = new ViewCube();
 
 /**
  * main (loading, launch) 
@@ -42,10 +44,13 @@ const initialize=()=>{
   // texture 
   let texture = new THREE.CanvasTexture(document.getElementById('source'));
   G.scene2D.background = texture;
+  G.scene3D.background = texture
   G.captureSource.capture2Source();
   G.markerManager.updateFromCanvas(G.captureSource.sourceCtx.canvas);
 
   G.toolManager.addTool('447', new Tool(new Image21D()));
+  G.scene3D.add(tool.node);
+  tool.update()
 }
 
 // specific initialization for a demonstration
@@ -74,9 +79,14 @@ const mainLoop=() => {
   G.markerManager.updateFromCanvas(G.captureSource.sourceCtx.canvas);
   // QuadTracing()
   G.renderer.render(G.scene2D,G.camera2D);
+  G.renderer.render.autoClear=true;
+  G.renderer3D.render(G.scene2D,G.camera2D);
+  G.renderer.autoClear=false;
+  G.renderer3D.render(G.scene3D,G.camera3D);
   G.update2();
   G.toolManager.update();
   G.scene2D.background.needsUpdate = true;
+  tool.update()
   window.requestAnimationFrame(mainLoop);
 }
 

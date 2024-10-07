@@ -11,9 +11,11 @@ export default class G {
   static markerManager; // the marker manager (all registered marker for application)
 
   static camera2D;     // camera 2D (orthographic)
+  static camera3D;     // camera 3D (Perspective)
   static renderer;     // THREE.js renderer
+  static renderer3D;     // THREE.js renderer 3D
   static scene2D;      // 2D scene (THREE.js) : example : texture onto 2D quad (without 3D pose)
-
+  static scene3D;      // 3D scene (THREE.js) 
   static planenodes = {};
   
   
@@ -26,23 +28,27 @@ export default class G {
     console.log(G.toolManager);
 
     const canvas = document.getElementById("canvas2D");
+    const canvas3D = document.getElementById("canvasBg3D")
 
     G.renderer=new THREE.WebGLRenderer({canvas:canvas});
     G.renderer.setSize(canvas.width,canvas.height);
+    G.renderer3D=new THREE.WebGLRenderer({canvas:canvas3D});
+    G.renderer3D.setSize(canvas.width,canvas.height);
 
     // scene
     G.scene2D=new THREE.Scene();
+    G.scene3D=new THREE.Scene();
 
     // camera
     G.camera2D=new THREE.OrthographicCamera(-1,1,1,-1,-1,1);
     G.camera2D.position.set(0,0,0);
-    // G.camera2D = new THREE.PerspectiveCamera(90 ,1 ,1 ,1000);
-    // G.camera2D.position.set(0 ,0 ,5);
+    G.camera3D = new THREE.PerspectiveCamera(90 ,1 ,1 ,1000);
+    G.camera3D.position.set(0 ,0 ,5);
 
     // light (mandatory if we use object with MeshPhongMaterial)
-    const light = new THREE.PointLight(0xffffff, 1, 100);
-    light.position.set(0, 0, 10);
-    G.scene2D.add(light);
+    const light = new THREE.DirectionalLight(0xffffff, 1.0); // lumière blanche maximale
+    light.position.set(0, 0, 1); 
+    G.scene3D.add(light);
 
     // create a axes helper
     // const axesHelper = new THREE.AxesHelper();
