@@ -80,19 +80,12 @@ export default class G {
   }
 
   static update2() {
-    for (const marker in G.markerManager.all) {
-      if (G.markerManager.all[marker].isVisible) {
-        if (!G.toolManager[marker]) { 
-          G.scene2D.add(G.toolManager[marker].view.planenode); 
-        } else {
-          const existingImage2D = G.planenodes[marker.id]; 
-          existingImage2D.update(marker); 
-        }
-      } else {
-        if (G.planenodes[marker.id]) {
-          G.scene2D.remove(G.planenodes[marker.id].planenode);
-          delete G.planenodes[marker.id]; 
-        }
+    for (const tool in G.toolManager.tools) {
+      if (G.toolManager.tools[tool].marker.isVisible) {
+        G.scene2D.add(G.toolManager.tools[tool].view.planenode); 
+      } 
+      else {
+        G.scene2D.remove(G.toolManager.tools[tool].view.planenode)
       }
     }
   }

@@ -21,7 +21,7 @@ import Image2D from './view/image2D.js';
 const main=()=> {
   // waiting for openCV loading and stream setup
   // then call the function start if ok (start can be considered as the application entry point)
-  G.captureSource = new CaptureSource('capture','source','fixedImage'); // id capture, id source, 'fixedImage' | 'webcam' | 'video'
+  G.captureSource = new CaptureSource('capture','source','video'); // id capture, id source, 'fixedImage' | 'webcam' | 'video'
   G.captureSource.initializeCapture().then(start);
   
 }
@@ -44,15 +44,7 @@ const initialize=()=>{
   G.captureSource.capture2Source();
   G.markerManager.updateFromCanvas(G.captureSource.sourceCtx.canvas);
 
-  G.toolManager.addTool('609', new Tool(new Image2D()));
-
-  // G.markerManager.addMarker(609)
-  // const canvas = document.getElementById("canva1");
-  // const context = canvas.getContext("2d");
-  // context.drawImage(G.captureSource.captureElt,0,0,canvas.width,canvas.height);
-  // Recognizer.recognizeMarker(canvas)
-  // G.markerManager.updateFromCanvas(canvas);
-  // G.markerManager.draw(context)
+  G.toolManager.addTool('447', new Tool(new Image2D()));
 }
 
 // specific initialization for a demonstration
@@ -81,7 +73,7 @@ const mainLoop=() => {
   G.markerManager.updateFromCanvas(G.captureSource.sourceCtx.canvas);
   // QuadTracing()
   G.renderer.render(G.scene2D,G.camera2D);
-  // G.update();
+  G.update2();
   G.toolManager.update();
   G.scene2D.background.needsUpdate = true;
   window.requestAnimationFrame(mainLoop);
