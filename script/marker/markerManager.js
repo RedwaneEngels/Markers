@@ -29,8 +29,11 @@ export default class MarkerManager {
       this.all[id].countNoVisible++;
       if (this.all[id].countNoVisible>this.all[id].maxNoVisible){
         this.all[id].isVisible = false;
+        this.all[id].countNoVisible = 0;
       }
+      console.log(this.all[id].countNoVisible);
     }
+    
     const canvas = document.getElementById("canva1");
     const context = canvas.getContext("2d");
     const src = document.getElementById('source');

@@ -84,9 +84,6 @@ export default class G {
       if (G.toolManager.tools[tool].marker.isVisible) {
         G.scene2D.add(G.toolManager.tools[tool].view.planenode); 
       } 
-      else {
-        G.scene2D.remove(G.toolManager.tools[tool].view.planenode)
-      }
     }
   }
   
