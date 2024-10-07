@@ -11,6 +11,7 @@ import * as THREE from '../lib/three/build/three.module.js';
 import Quad  from './marker/quad.js';
 import Tool from './tool/tool.js';
 import Image2D from './view/image2D.js';
+import Image21D from './view/Image21D.js';
 
 
 /**
@@ -44,7 +45,7 @@ const initialize=()=>{
   G.captureSource.capture2Source();
   G.markerManager.updateFromCanvas(G.captureSource.sourceCtx.canvas);
 
-  G.toolManager.addTool('447', new Tool(new Image2D()));
+  G.toolManager.addTool('447', new Tool(new Image21D()));
 }
 
 // specific initialization for a demonstration

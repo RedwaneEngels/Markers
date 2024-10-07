@@ -26,7 +26,10 @@ export default class MarkerManager {
   // in : allRecognized = all quads {id1 : quad1, id2 : quad2, ...} 
   updateFromRecognized(allRecognized) {
     for (let id in this.all) {
-      this.all[id].isVisible = false;
+      this.all[id].countNoVisible++;
+      if (this.all[id].countNoVisible>this.all[id].maxNoVisible){
+        this.all[id].isVisible = false;
+      }
     }
     const canvas = document.getElementById("canva1");
     const context = canvas.getContext("2d");
