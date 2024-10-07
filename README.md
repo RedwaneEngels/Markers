@@ -66,3 +66,7 @@ diffuclté sur la gestion des quads pendant une vidéo
 
 l'image apparaît à l'écran car la caméra est centré en 0, 0, 0
 
+##### Question 5 
+
+[substitution du marqueur dans l’image](https://nextcloud.univ-lille.fr/index.php/s/7AEaXWrXQ5J3gzM)
+

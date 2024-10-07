@@ -1,6 +1,7 @@
 import MarkerManager from './marker/markerManager.js';
 import * as THREE from '../lib/three/build/three.module.js';
-import Image2D from './three/image2D.js'
+import Image2D from './view/image2D.js'
+import ToolManager from './tool/toolManager.js';
 
 export default class G {
   // GLOBALS :
@@ -18,7 +19,11 @@ export default class G {
   
   // default globals setup
   static initGlobal() {
+    // manager
     G.markerManager=new MarkerManager();
+    G.toolManager = new ToolManager(this);
+    console.log(G.markerManager);
+    console.log(G.toolManager);
 
     const canvas = document.getElementById("canvas2D");
 
@@ -57,10 +62,28 @@ export default class G {
     for (const marker of Object.values(G.markerManager.all)) {
       if (marker.isVisible) {
         if (!G.planenodes[marker.id]) { 
-          const image2D = new Image2D(document.getElementById("canva1"));
+          const image2D = new Image2D();
           image2D.update(marker); 
           G.planenodes[marker.id] = image2D;
           G.scene2D.add(G.planenodes[marker.id].planenode); 
+        } else {
+          const existingImage2D = G.planenodes[marker.id]; 
+          existingImage2D.update(marker); 
+        }
+      } else {
+        if (G.planenodes[marker.id]) {
+          G.scene2D.remove(G.planenodes[marker.id].planenode);
+          delete G.planenodes[marker.id]; 
+        }
+      }
+    }
+  }
+
+  static update2() {
+    for (const marker in G.markerManager.all) {
+      if (G.markerManager.all[marker].isVisible) {
+        if (!G.toolManager[marker]) { 
+          G.scene2D.add(G.toolManager[marker].view.planenode); 
         } else {
           const existingImage2D = G.planenodes[marker.id]; 
           existingImage2D.update(marker); 
