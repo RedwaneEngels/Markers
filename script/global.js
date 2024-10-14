@@ -51,8 +51,8 @@ export default class G {
     G.scene3D.add(light);
 
     // create a axes helper
-    // const axesHelper = new THREE.AxesHelper();
-    // G.scene2D.add(axesHelper);
+    // const axesHelper = new THREE.AxesHelper(5);
+    // G.scene3D.add(axesHelper);
 
     // create a box and add it to the scene
     // const boxGeometry = new THREE.BoxGeometry();
@@ -88,7 +88,12 @@ export default class G {
   static update2() {
     for (const tool in G.toolManager.tools) {
       if (G.toolManager.tools[tool].marker.isVisible) {
-        G.scene3D.add(G.toolManager.tools[tool].view.node); 
+        if (G.toolManager.tools[tool].view.is3D) {
+          G.scene3D.add(G.toolManager.tools[tool].view.node); 
+        }
+        else {
+          G.scene2D.add(G.toolManager.tools[tool].view.node); 
+        }
       } 
     }
   }

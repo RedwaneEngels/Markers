@@ -44,7 +44,7 @@ export default class PoseFilter {
     }
 
     addPose(pose) {
-        if (this.posTable.length = 10) {
+        if (this.posTable.length == 10) {
             this.posTable.shift();
         }
         this.posTable.push(pose);

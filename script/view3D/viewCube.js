@@ -5,9 +5,10 @@ export default class ViewCube extends NodePose3D {
 
     constructor() { // idImg : HTML id
         super();
-        let geometry= new THREE.BoxGeometry(5 ,5, 5);
+        let geometry= new THREE.PlaneGeometry(2,2);
         let material = new THREE. MeshPhongMaterial({color : 0x7f00ff, side : THREE.DoubleSide});
         let cube =  new THREE.Mesh(geometry, material);
+        // cube.position.copy(new THREE.Vector3(0,0, 1))
         this.node.add(cube); // enfant du noeud de la pose 3D
     }
 

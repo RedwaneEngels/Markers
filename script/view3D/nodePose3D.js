@@ -3,18 +3,19 @@ import * as THREE from '../../lib/three/build/three.module.js';
 export default class NodePose3D {
     constructor() {
       this.node=new THREE.Group();
+      this.is3D = true;
     }
   
     update(marker) {
       marker.pos.setFromHomography(this.extractImage(marker.quad))
-      marker.posFilter.addPose(marker.pos);
+      // marker.posFilter.addPose(marker.pos);
 
-      let averagePose = marker.posFilter.calculateAveragePose();
-      this.node.matrix.copy(averagePose.getMatrix4());
+      // let averagePose = marker.posFilter.calculateAveragePose();
+      this.node.matrix.copy(marker.pos.getMatrix4());
       this.node.matrixAutoUpdate = false;
       let visible = marker.isVisible;
       this.node.traverse(child => {child.visible=visible;});
-      this.node.rotateOnAxis(new THREE.Vector3(1,0,0),Math.PI/10.0)
+      // this.node.rotateOnAxis(new THREE.Vector3(1,0,0),Math.PI/10.0)
     }
 
    extractImage(quad){
@@ -26,13 +27,14 @@ export default class NodePose3D {
         let m=transform.data64F; // synonym for the coefficients of transform (type cv.Mat)
         quadSrc.delete();
         quadDst.delete();
-        transform.delete();
-        return res.fromArray(
+        res.fromArray(
         [
             m[0], m[3], 0 , m[6], // first column (caution : THREE is column-major, openCV is row-major)
             m[1], m[4], 0 , m[7],
-                0 ,  0  , 1 ,  , // z is ignored 
+                0 ,  0  , 1 , 0 , // z is ignored 
             m[2], m[5], 0 , m[8]
         ]);
+        transform.delete();
+        return res
    }
   }

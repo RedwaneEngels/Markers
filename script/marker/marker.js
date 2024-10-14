@@ -13,6 +13,10 @@ export default class Marker {
     this.posFilter = new PoseFilter();
   }
 
+  getPose() {
+    return this.pos;
+  }
+
 
 }
 
