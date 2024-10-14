@@ -8,14 +8,13 @@ export default class NodePose3D {
   
     update(marker) {
       marker.pos.setFromHomography(this.extractImage(marker.quad))
-      // marker.posFilter.addPose(marker.pos);
-
-      // let averagePose = marker.posFilter.calculateAveragePose();
-      this.node.matrix.copy(marker.pos.getMatrix4());
+      marker.posFilter.addPose(marker.pos.copyPose());
+      let averagePose = marker.posFilter.averagePose1();
+      this.node.matrix.copy(averagePose.getMatrix4());
       this.node.matrixAutoUpdate = false;
       let visible = marker.isVisible;
       this.node.traverse(child => {child.visible=visible;});
-      // this.node.rotateOnAxis(new THREE.Vector3(1,0,0),Math.PI/10.0)
+      this.node.rotateOnAxis(new THREE.Vector3(1,0,0),Math.PI/10.0)
     }
 
    extractImage(quad){

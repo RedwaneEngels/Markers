@@ -43,7 +43,7 @@ export default class G {
     G.camera2D=new THREE.OrthographicCamera(-1,1,1,-1,-1,1);
     G.camera2D.position.set(0,0,0);
     G.camera3D = new THREE.PerspectiveCamera(90 ,1 ,1 ,1000);
-    G.camera3D.position.set(0 ,0 ,5);
+    G.camera3D.position.set(0 ,0 ,0);
 
     // light (mandatory if we use object with MeshPhongMaterial)
     const light = new THREE.DirectionalLight(0xffffff, 1.0); // lumière blanche maximale
