@@ -6,10 +6,18 @@ export default class NodePose3D {
     }
   
     update(marker) {
-    // sera à compléter lorque l'estimation de la pose sera disponible
+      marker.pos.setFromHomography(this.extractImage(marker.quad))
+      marker.posFilter.addPose(marker.pos);
+
+      let averagePose = marker.posFilter.calculateAveragePose();
+      this.node.matrix.copy(averagePose.getMatrix4());
+      this.node.matrixAutoUpdate = false;
+      let visible = marker.isVisible;
+      this.node.traverse(child => {child.visible=visible;});
+      this.node.rotateOnAxis(new THREE.Vector3(1,0,0),Math.PI/10.0)
     }
 
-    extractImage(quad){
+   extractImage(quad){
         let quadSrc = cv.matFromArray(4,1, cv.CV_32FC2, [-1,1,1,1,1,-1,-1,-1]);
         let quadDst = cv.matFromArray(4,1, cv.CV_32FC2,quad.ndc);
         let transform = cv.getPerspectiveTransform(quadSrc,quadDst);
@@ -21,10 +29,10 @@ export default class NodePose3D {
         transform.delete();
         return res.fromArray(
         [
-            m[0], m[4], m[8], m[12], // first column (caution : THREE is column-major, openCV is row-major)
-            m[1], m[5], m[9], m[13],
-            m[2], m[6], m[10],m[14], // z is ignored 
-            m[3], m[7], m[11],m[15]
+            m[0], m[3], 0 , m[6], // first column (caution : THREE is column-major, openCV is row-major)
+            m[1], m[4], 0 , m[7],
+                0 ,  0  , 1 ,  , // z is ignored 
+            m[2], m[5], 0 , m[8]
         ]);
    }
   }

@@ -1,3 +1,4 @@
+import * as THREE from '../../lib/three/build/three.module.js';
 
 export default  class Pose {
   constructor() {
@@ -5,6 +6,7 @@ export default  class Pose {
     this.yAxis=new THREE.Vector3();
     this.zAxis=new THREE.Vector3();
     this.position=new THREE.Vector3();
+    this.matrix = new THREE.Matrix4();
   }
 
   // in m : THREE.Matrix4
@@ -32,10 +34,10 @@ export default  class Pose {
     this.yAxis.normalize();
     this.zAxis.normalize();
 }
-    getMatrix4(m){
-        m.makeBasis(this.xAxis, this.yAxis, this.zAxis);
-        m.setPosition(this.position);
-        return m;
+    getMatrix4(){
+    this.matrix.makeBasis(this.xAxis, this.yAxis, this.zAxis); 
+    this.matrix.setPosition(this.position); 
+    return this.matrix
     }
 
 }

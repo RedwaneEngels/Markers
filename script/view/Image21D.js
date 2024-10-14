@@ -5,21 +5,20 @@ export default class Image21D {
     constructor() { // idImg : HTML id
         let planegeometry = new THREE.PlaneGeometry(2,2); // Plan de taille 2 car coordonnées normalisées de -1 à 1
         let planematerial = new THREE. MeshBasicMaterial({color : 0x00FF00, side : THREE.DoubleSide});
-        let planenode = new THREE.Mesh(planegeometry, planematerial);
+        let node = new THREE.Mesh(planegeometry, planematerial);
         let nodeParent = new THREE.Group();
-        nodeParent.add(planenode);
-        this.planenode=nodeParent;
+        nodeParent.add(node);
+        this.node=nodeParent;
     }
 
     update(marker) {
-        this.planenode.matrix.copy(this.extractImage(marker.quad));
-        this.planenode.matrixAutoUpdate=false;
-        let n=this.planenode.children[0];
+        this.node.matrix.copy(this.extractImage(marker.quad));
+        this.node.matrixAutoUpdate=false;
+        let n=this.node.children[0];
         let visible = marker.isVisible;
-        this.planenode.traverse(child => {child.visible=visible;});
+        this.node.traverse(child => {child.visible=visible;});
         // n.setRotationFromAxisAngle(new THREE.Vector3(0,0,1),Math.PI/4.0);
-        let rad = 180;
-        n.rotateOnAxis(new THREE.Vector3(0,0,1),rad)
+        n.rotateOnAxis(new THREE.Vector3(0,0,1),Math.PI/19.0)
     }
 
     extractImage(quad){

@@ -16,7 +16,7 @@ export default class G {
   static renderer3D;     // THREE.js renderer 3D
   static scene2D;      // 2D scene (THREE.js) : example : texture onto 2D quad (without 3D pose)
   static scene3D;      // 3D scene (THREE.js) 
-  static planenodes = {};
+  static nodes = {};
   
   
   // default globals setup
@@ -67,19 +67,19 @@ export default class G {
   static update() {
     for (const marker of Object.values(G.markerManager.all)) {
       if (marker.isVisible) {
-        if (!G.planenodes[marker.id]) { 
+        if (!G.nodes[marker.id]) { 
           const image2D = new Image2D();
           image2D.update(marker); 
-          G.planenodes[marker.id] = image2D;
-          G.scene2D.add(G.planenodes[marker.id].planenode); 
+          G.nodes[marker.id] = image2D;
+          G.scene2D.add(G.nodes[marker.id].node); 
         } else {
-          const existingImage2D = G.planenodes[marker.id]; 
+          const existingImage2D = G.nodes[marker.id]; 
           existingImage2D.update(marker); 
         }
       } else {
-        if (G.planenodes[marker.id]) {
-          G.scene2D.remove(G.planenodes[marker.id].planenode);
-          delete G.planenodes[marker.id]; 
+        if (G.nodes[marker.id]) {
+          G.scene2D.remove(G.nodes[marker.id].node);
+          delete G.nodes[marker.id]; 
         }
       }
     }
@@ -88,7 +88,7 @@ export default class G {
   static update2() {
     for (const tool in G.toolManager.tools) {
       if (G.toolManager.tools[tool].marker.isVisible) {
-        G.scene2D.add(G.toolManager.tools[tool].view.planenode); 
+        G.scene3D.add(G.toolManager.tools[tool].view.node); 
       } 
     }
   }

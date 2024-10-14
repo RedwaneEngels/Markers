@@ -1,3 +1,5 @@
+import Pose from "../utils/pose.js";
+import PoseFilter from "../utils/poseFilter.js";
 import Quad from "./quad.js";
 
 export default class Marker {
@@ -7,7 +9,8 @@ export default class Marker {
     this.isVisible = false;
     this.countNoVisible = 0;
     this.maxNoVisible = 60;
-    this.pos;
+    this.pos = new Pose();
+    this.posFilter = new PoseFilter();
   }
 
 
