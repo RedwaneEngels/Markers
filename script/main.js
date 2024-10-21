@@ -14,6 +14,11 @@ import Image2D from './view/image2D.js';
 import Image21D from './view/Image21D.js';
 import ViewCube from './view3D/viewCube.js';
 import GLTF from './view3D/GLTF.js';
+import SoundDestination from './tool/soundDestination.js';
+import SoundSource from './tool/soundSource.js';
+import Connector from './view3D/connector.js';
+
+let c = new Connector();
 
 /**
  * main (loading, launch) 
@@ -43,12 +48,20 @@ const initialize=()=>{
   // texture 
   let texture = new THREE.CanvasTexture(document.getElementById('source'));
   G.scene2D.background = texture;
-  G.scene3D.background = texture
+  G.scene3D.background = texture;
   G.captureSource.capture2Source();
   G.markerManager.updateFromCanvas(G.captureSource.sourceCtx.canvas);
 
   G.toolManager.addTool('607', new Tool(new Image21D()));
-  G.toolManager.addTool('447', new Tool(new GLTF("./data/truck_02.gltf")));
+  // G.toolManager.addTool('447', new Tool(new GLTF("./data/truck_02.gltf")));
+
+  // audio 
+  let dst = new SoundDestination(new ViewCube());
+  let source = new SoundSource(new ViewCube())
+  G.toolManager.addTool('447', dst);
+  G.toolManager.addTool('607', source);
+  source.connectTo(dst);
+  G.scene3D.add(c.node);
 }
 
 // specific initialization for a demonstration
@@ -75,16 +88,19 @@ const QuadTracing = () => {
 const mainLoop=() => {
   G.captureSource.capture2Source();
   G.markerManager.updateFromCanvas(G.captureSource.sourceCtx.canvas);
-  // QuadTracing()
+
   G.renderer.render(G.scene2D,G.camera2D);
-  G.renderer3D.render.autoClear=true;
+
+  G.renderer3D.autoClear=true;
   G.renderer3D.render(G.scene2D,G.camera2D);
   G.renderer3D.autoClear=false;
   G.renderer3D.render(G.scene3D,G.camera3D);
+  
   G.update2();
   G.toolManager.update();
   G.scene2D.background.needsUpdate = true;
   G.scene3D.background.needsUpdate = true;
+  c.update(G.markerManager.all[447], G.markerManager.all[607])
   window.requestAnimationFrame(mainLoop);
 }
 

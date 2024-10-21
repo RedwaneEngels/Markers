@@ -17,6 +17,7 @@ export default class G {
   static scene2D;      // 2D scene (THREE.js) : example : texture onto 2D quad (without 3D pose)
   static scene3D;      // 3D scene (THREE.js) 
   static nodes = {};
+  static audioCtx;
   
   
   // default globals setup
@@ -49,6 +50,9 @@ export default class G {
     const light = new THREE.DirectionalLight(0xffffff, 1.0); // lumière blanche maximale
     light.position.set(0, 0, 1); 
     G.scene3D.add(light);
+
+    // audio 
+    G.audioCtx = new AudioContext()
 
     // create a axes helper
     // const axesHelper = new THREE.AxesHelper(5);

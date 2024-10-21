@@ -7,35 +7,7 @@ export default class PoseFilter {
         this.posTable = []; // a table of Pose
     }
 
-    // calculateAveragePose() {
-    //     let averagePose = new Pose()
-    //     // xAxis 
-    //     // let t = this.posTable.map(function(pose){return pose.xAxis});
-    //     console.log(this.posTable)
-    //     averagePose.xAxis.x = this.average(this.posTable.map(pose => pose.xAxis.x));
-    //     averagePose.xAxis.y = this.average(this.posTable.map(pose => pose.xAxis.y));
-    //     averagePose.xAxis.z = this.average(this.posTable.map(pose =>  pose.xAxis.z));
-    //     // yAxis
-    //     averagePose.yAxis.x = this.average(this.posTable.map(pose => pose.yAxis.x));
-    //     averagePose.yAxis.y = this.average(this.posTable.map(pose => pose.yAxis.y));
-    //     averagePose.yAxis.z = this.average(this.posTable.map(pose => pose.yAxis.z));
-    //     // zAxis 
-    //     averagePose.zAxis.crossVectors(averagePose.xAxis, averagePose.yAxis);
-    //     // Position 
-    //     averagePose.position.x = this.average(this.posTable.map(pose => pose.position.x));
-    //     averagePose.position.y = this.average(this.posTable.map(pose => pose.position.y));
-    //     averagePose.position.z = this.average(this.posTable.map(pose => pose.position.z));
-
-    //     let lx=averagePose.xAxis.length();
-    //     let ly=averagePose.yAxis.length();
-    //     averagePose.position.multiplyScalar(2.0/(lx+ly));
     
-    //     averagePose.xAxis.normalize();
-    //     averagePose.yAxis.normalize();
-    //     averagePose.zAxis.normalize();
-    //     return averagePose;
-        
-    // }
     averagePose1(){
        let poses = this.posTable.map(function(pose){return pose});
        let averagePose = new Pose()
@@ -74,14 +46,6 @@ export default class PoseFilter {
        return averagePose;
 
     }
-
-    // average(list) {
-    //     let sum = 0;
-    //     for (let v in list) {
-    //         sum += v;
-    //     }
-    //     return sum/list.length;
-    // }
 
     addPose(pose) {
         if (this.posTable.length == 25) {

@@ -17,6 +17,14 @@ export default class Marker {
     return this.pos;
   }
 
+  position3D() {
+    return this.pos.position;
+  }
+
+  distanceTo(marker) {
+    return this.pos.position.distanceTo(marker.position3D());
+  }
+
 
 }
 
