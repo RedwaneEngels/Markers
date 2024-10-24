@@ -76,3 +76,13 @@ l'image apparaît à l'écran car la caméra est centré en 0, 0, 0
 
 [résultat TP3](https://nextcloud.univ-lille.fr/index.php/s/HJzPBW6Hyaz552j)
 
+---
+## Travail 04 : 
+
+### Réalisés
+Tout est fait et est fonctionnel 
+
+##### Preuve image 
+![résultat image](./snapshot/Incrustation2D3D.png)
+
+

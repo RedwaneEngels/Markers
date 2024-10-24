@@ -1,4 +1,5 @@
 import * as THREE from '../../lib/three/build/three.module.js';
+import G from '../global.js'
 
 export default class Image2D {
 
@@ -6,6 +7,7 @@ export default class Image2D {
         let planegeometry = new THREE.PlaneGeometry(1 ,1);
         let planematerial = new THREE. MeshBasicMaterial({color : 0x00FF00, side : THREE.DoubleSide});
         this.planenode = new THREE.Mesh(planegeometry, planematerial);
+        G.scene2D.add(this.planenode)
     }
 
     update(marker) {

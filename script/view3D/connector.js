@@ -10,13 +10,14 @@ export default class Connector {
 
 
         let geometryCube= new THREE.BoxGeometry(1,1,1);
-        let geometryCone = new THREE.ConeGeometry(1,1,12);
+        let geometryCone = new THREE.ConeGeometry(0.5,1,14);
         let material = new THREE. MeshPhongMaterial({color : 0x00f722f, side : THREE.DoubleSide});
         let material2 = new THREE. MeshPhongMaterial({color : 0x870022f, side : THREE.DoubleSide});
         this.cube =  new THREE.Mesh(geometryCube, material);
         this.cone = new THREE.Mesh(geometryCone, material2);
         this.node.add(this.cube);
         this.node.add(this.cone);
+        
         
     }
 

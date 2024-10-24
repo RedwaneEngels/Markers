@@ -1,5 +1,6 @@
 import * as THREE from '../../lib/three/build/three.module.js';
 import NodePose2D from './nodePose2D.js';
+import G from '../global.js'
 
 export default class Image21D extends NodePose2D{
 
@@ -11,6 +12,7 @@ export default class Image21D extends NodePose2D{
         let nodeParent = new THREE.Group();
         nodeParent.add(node);
         this.node=nodeParent;
+        G.scene2D.add(this.node)
     }
     
 

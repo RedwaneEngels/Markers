@@ -3,7 +3,6 @@ import * as THREE from '../../lib/three/build/three.module.js';
 export default class NodePose2D {
     constructor() {
       this.node=new THREE.Group();
-      this.is3D = false;
     }
 
     update(marker) {
@@ -12,7 +11,6 @@ export default class NodePose2D {
         let n=this.node.children[0];
         let visible = marker.isVisible;
         this.node.traverse(child => {child.visible=visible;});
-        // n.setRotationFromAxisAngle(new THREE.Vector3(0,0,1),Math.PI/4.0);
         n.rotateOnAxis(new THREE.Vector3(0,0,1),Math.PI/50.0)
     }
 

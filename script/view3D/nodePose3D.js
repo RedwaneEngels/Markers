@@ -3,7 +3,6 @@ import * as THREE from '../../lib/three/build/three.module.js';
 export default class NodePose3D {
     constructor() {
       this.node=new THREE.Group();
-      this.is3D = true;
     }
   
     update(marker) {

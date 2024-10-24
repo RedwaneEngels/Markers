@@ -48,11 +48,10 @@ const initialize=()=>{
   // texture 
   let texture = new THREE.CanvasTexture(document.getElementById('source'));
   G.scene2D.background = texture;
-  G.scene3D.background = texture;
   G.captureSource.capture2Source();
   G.markerManager.updateFromCanvas(G.captureSource.sourceCtx.canvas);
 
-  G.toolManager.addTool('607', new Tool(new Image21D()));
+  // G.toolManager.addTool('607', new Tool(new Image21D()));
   // G.toolManager.addTool('447', new Tool(new GLTF("./data/truck_02.gltf")));
 
   // audio 
@@ -89,18 +88,17 @@ const mainLoop=() => {
   G.captureSource.capture2Source();
   G.markerManager.updateFromCanvas(G.captureSource.sourceCtx.canvas);
 
-  G.renderer.render(G.scene2D,G.camera2D);
-
-  G.renderer3D.autoClear=true;
-  G.renderer3D.render(G.scene2D,G.camera2D);
-  G.renderer3D.autoClear=false;
-  G.renderer3D.render(G.scene3D,G.camera3D);
-  
-  G.update2();
   G.toolManager.update();
+
   G.scene2D.background.needsUpdate = true;
-  G.scene3D.background.needsUpdate = true;
+
+  G.renderer.autoClear = true; 
+  G.renderer.render(G.scene2D, G.camera2D);
+
+  G.renderer.autoClear = false;
+  G.renderer.render(G.scene3D, G.camera3D);
   c.update(G.markerManager.all[447], G.markerManager.all[607])
+
   window.requestAnimationFrame(mainLoop);
 }
 
