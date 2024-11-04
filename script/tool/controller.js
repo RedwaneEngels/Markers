@@ -7,7 +7,6 @@ export default class Controller extends Tool {
 
     constructor(v) {
         super(v);
-        this.mapping = {"distance":"volume"};
     }
 
     connectTo(t) {

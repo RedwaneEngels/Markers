@@ -10,7 +10,7 @@ export default class Effect extends Tool {
         this.audioInput = G.audioCtx.createGain();
         this.volume = 0;
         this.audioOutput = this.audioInput;
-        this.mapping = {"rotZ":"volume","distance":"volume"};
+        this.mapping = {"rotZ":"volumeRot","distance":"volumeDist"};
     }
 
     connectTo(t){
@@ -21,21 +21,21 @@ export default class Effect extends Tool {
 
     update(){
         super.update();
-        console.log(this.volume)
+        console.log(this.volume);
         this.audioInput.gain.value = this.volume;
         let rot = new THREE.Euler();
         if (this.marker.isVisible) {
             rot.setFromRotationMatrix(this.marker.pos.getMatrix4());
             let radNorm = this.normaliser_radian(rot.z)
             this.setParameter(this.mapping["rotZ"],radNorm);
-            this.view.node.children[0].scale.set(radNorm*3,radNorm*3, radNorm*3)
         }
+       
     }
 
     setParameter(param,value) {
         switch(param) {
-            case "volume" : this.volume = value * 10;
-            case "distance" : this.volume = value;console.log("1");
+            case "volumeRot" : this.volume = value*10 ; this.view.node.children[0].scale.set(value*3,value*3,value*3);
+            case "volumeDist": if(this.value != NaN){this.volume = value; this.view.node.children[0].scale.set(this.volume/10,this.volume/10,this.volume/10) }
             break;
         }
     }
