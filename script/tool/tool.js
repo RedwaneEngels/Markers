@@ -5,6 +5,7 @@ export default class Tool {
         this.marker;
         this.audioInput = null;
         this.audioOutput = null;
+        this.connectedTool = null;
     }
 
     setMarker(marker) {

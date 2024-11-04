@@ -6,8 +6,8 @@ export default class Equalizer extends NodePose3D{
 
     constructor() {
         super()
-        this.createCube(8)
-        G.scene3D.add(this.node)
+        this.createCube(8);
+        G.scene3D.add(this.node);
         // this.node.children[0].scale.set(10,1,1)
     }
 
