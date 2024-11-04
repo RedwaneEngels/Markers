@@ -17,6 +17,7 @@ import GLTF from './view3D/GLTF.js';
 import SoundDestination from './tool/soundDestination.js';
 import SoundSource from './tool/soundSource.js';
 import Connector from './view3D/connector.js';
+import Equalizer from './view3D/equalizer.js';
 
 let c = new Connector();
 
@@ -28,7 +29,7 @@ let c = new Connector();
 const main=()=> {
   // waiting for openCV loading and stream setup
   // then call the function start if ok (start can be considered as the application entry point)
-  G.captureSource = new CaptureSource('capture','source','video'); // id capture, id source, 'fixedImage' | 'webcam' | 'video'
+  G.captureSource = new CaptureSource('capture','source','fixedImage'); // id capture, id source, 'fixedImage' | 'webcam' | 'video'
   G.captureSource.initializeCapture().then(start);
   
 }
@@ -56,11 +57,14 @@ const initialize=()=>{
 
   // audio 
   let dst = new SoundDestination(new ViewCube());
-  let source = new SoundSource(new ViewCube())
-  G.toolManager.addTool('447', dst);
-  G.toolManager.addTool('607', source);
+  let source = new SoundSource(new Equalizer())
+  G.toolManager.addTool('607', dst);
+  G.toolManager.addTool('288', source);
   source.connectTo(dst);
   G.scene3D.add(c.node);
+
+  // equalizer 
+  // G.toolManager.addTool('288', new Tool(new Equalizer()));
 }
 
 // specific initialization for a demonstration
@@ -97,7 +101,7 @@ const mainLoop=() => {
 
   G.renderer.autoClear = false;
   G.renderer.render(G.scene3D, G.camera3D);
-  c.update(G.markerManager.all[447], G.markerManager.all[607])
+  c.update(G.markerManager.all[288], G.markerManager.all[607])
 
   window.requestAnimationFrame(mainLoop);
 }

@@ -16,6 +16,10 @@ export default class NodePose3D {
       this.node.rotateOnAxis(new THREE.Vector3(1,0,0),Math.PI/10.0)
     }
 
+    updateFrequency() {
+      
+    }
+
    extractImage(quad){
         let quadSrc = cv.matFromArray(4,1, cv.CV_32FC2, [-1,1,1,1,1,-1,-1,-1]);
         let quadDst = cv.matFromArray(4,1, cv.CV_32FC2,quad.ndc);

@@ -6,8 +6,6 @@ export default class Connector {
 
     constructor() {
         this.node = new THREE.Group();
-        this.is3D = true;
-
 
         let geometryCube= new THREE.BoxGeometry(1,1,1);
         let geometryCone = new THREE.ConeGeometry(0.5,1,14);
