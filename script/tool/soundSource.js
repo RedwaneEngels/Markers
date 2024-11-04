@@ -22,4 +22,10 @@ export default class SoundSource extends Tool {
         } 
     }
 
+    update() {
+        super.update();
+        this.analyser.getByteFrequencyData(this.dataArray);
+        this.view.updateFrequency(this.dataArray);
+    }
+
 }

@@ -16,8 +16,10 @@ export default class NodePose3D {
       this.node.rotateOnAxis(new THREE.Vector3(1,0,0),Math.PI/10.0)
     }
 
-    updateFrequency() {
-      
+    updateFrequency(dataArray) {
+      for(let i = 0; i < this.node.children.length; i++) {
+        this.node.children[i].scale.set(dataArray[i]/50,1,1);
+      }
     }
 
    extractImage(quad){
