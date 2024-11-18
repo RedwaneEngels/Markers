@@ -14,8 +14,34 @@ export default class ToolManager {
     }
 
     update() {
+        let tool;
         for (let id in this.tools) {
-            this.tools[id].update();
+            tool = this.tools[id];
+            tool.update();
+            if (Object.entries(this.tools).length > 1) {
+                this.connectWithCloseToolFor(tool);
+            }
         }
+    }
+
+
+    connectWithCloseToolFor(tool) {
+        let toolDst = {tool : null, dst : null};
+        for (let id in this.tools) {
+            if (this.tools[id] != tool && this.tools[id].marker.isVisible) {
+                if (toolDst.tool == null) {
+                    toolDst.tool = this.tools[id];
+                    toolDst.dst = tool.calculateDistance(this.tools[id].marker); 
+                }
+                else {
+                    let dst_calculated = tool.calculateDistance(this.tools[id].marker); 
+                    if (dst_calculated < toolDst.dst) {
+                        toolDst.tool = this.tools[id];
+                        toolDst.dst = dst_calculated
+                    }
+                }
+            }
+        }
+        tool.connectTo(toolDst.tool);
     }
 }

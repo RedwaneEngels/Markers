@@ -1,5 +1,7 @@
 import Tool from "./tool.js";
 import G from "../global.js"
+import Effect from "./effect.js";
+import SoundDestination from "./soundDestination.js";
 
 export default class SoundSource extends Tool {
 
@@ -17,7 +19,7 @@ export default class SoundSource extends Tool {
 
 
     connectTo(t) {
-        if (!(t instanceof SoundSource) ){
+        if ((t instanceof Effect) || (t instanceof SoundDestination) ){
             super.connectTo(t)
         } 
     }

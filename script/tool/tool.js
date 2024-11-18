@@ -1,8 +1,11 @@
+import Connector from "../view3D/connector.js";
+
 export default class Tool {
 
     constructor(v) {
         this.view = v;
         this.marker;
+        this.connector = new Connector(); 
         this.audioInput = null;
         this.audioOutput = null;
         this.connectedTool = null;
@@ -14,10 +17,31 @@ export default class Tool {
 
     update() {
         this.view.update(this.marker);
+        this.updateConnexion();
+    }
+
+    updateConnexion() {
+        if (this.connectedTool != null) {
+            this.connector.update(this.marker, this.connectedTool.marker);
+            if (!this.connectedTool.marker.isVisible) {
+                this.disconnect();
+            }
+        }
     }
 
     connectTo(t) {
         this.connectedTool = t;                 // mémorise à qui on est connecté
         this.audioOutput.connect(t.audioInput); // connecte les 2 noeuds audio de la librairie WebAudio
+    }
+
+    disconnect() {
+        this.connectedTool = null;
+        this.audioOutput
+    }
+
+    calculateDistance(marker) {
+        let marker2Pos = marker.posFilter.averagePose1().position;
+        let marker1Pos = this.marker.posFilter.averagePose1().position; // position du marker de cette Tool 
+        return Math.sqrt(Math.pow((marker2Pos.x  -  marker1Pos.x), 2) + Math.pow((marker2Pos.y - marker1Pos.y), 2));
     }
 }

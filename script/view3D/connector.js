@@ -16,7 +16,7 @@ export default class Connector {
         this.node.add(this.cube);
         this.node.add(this.cone);
         
-        
+        G.scene3D.add(this.node);
     }
 
     update(marker1,marker2) {
