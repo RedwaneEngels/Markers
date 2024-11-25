@@ -41,4 +41,7 @@ export default class NodePose3D {
         transform.delete();
         return res
    }
+   release() {
+    this.node.parent.remove(this.node);
   }
+}

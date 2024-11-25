@@ -86,5 +86,12 @@ export default class Quad { // 2D quad
       this.t.unshift(this.t.pop());
     }
   }
+  minMax(){
+    let x = [this.ndc[0],this.ndc[2],this.ndc[4],this.ndc[6]];
+    let y = [this.ndc[1],this.ndc[3],this.ndc[5],this.ndc[7]];
+    return   [Math.min(...x),Math.max(...x),Math.min(...y),Math.max(...y)];
+
+
+  }
 }
 

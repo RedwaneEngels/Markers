@@ -17,6 +17,7 @@ export default class G {
   static scene3D;      // 3D scene (THREE.js) 
   static nodes = {};
   static audioCtx;
+  static result;
   
   
   // default globals setup
@@ -28,6 +29,7 @@ export default class G {
     console.log(G.toolManager);
 
     const canvas = document.getElementById("canvas2D");
+    G.result =canvas;
 
     G.renderer=new THREE.WebGLRenderer({canvas:canvas});
     G.renderer.setSize(canvas.width,canvas.height);
