@@ -23,10 +23,6 @@ import Sphere from './view3D/sphere.js';
 import Volume from './view3D/volume.js';
 import Controller from './tool/controller.js';
 
-let c = new Connector();
-let c2 = new Connector();
-let c3 = new Connector()
-
 /**
  * main (loading, launch) 
  * 
@@ -58,27 +54,18 @@ const initialize=()=>{
   G.captureSource.capture2Source();
   G.markerManager.updateFromCanvas(G.captureSource.sourceCtx.canvas);
 
-  // G.toolManager.addTool('607', new Tool(new Image21D()));
-  // G.toolManager.addTool('447', new Tool(new GLTF("./data/truck_02.gltf")));
-
   // audio 
   let dst = new SoundDestination(new ViewCube());
   let source = new SoundSource(new Equalizer());
   let effect = new Effect(new Volume());
-  let controller = new Controller(new GLTF("./data/truck_02.gltf"))
-  G.toolManager.addTool('868', dst);
-  G.toolManager.addTool('607', source);
-  G.toolManager.addTool('689', effect);
-  G.toolManager.addTool('447', controller);
-  source.connectTo(effect);
-  effect.connectTo(dst)
-  controller.connectTo(effect)
-  G.scene3D.add(c.node);
-  G.scene3D.add(c2.node);
-  G.scene3D.add(c3.node)
-
-  // equalizer 
-  // G.toolManager.addTool('288', new Tool(new Equalizer()));
+  let effect2 = new Effect(new Volume());
+  // let controller = new Controller(new GLTF("./data/truck_02.gltf"));
+  // let dst2 = new SoundDestination(new GLTF("./data/truck_02.gltf"));
+  // G.toolManager.addTool('868', dst);
+  G.toolManager.addTool('447', effect);
+  G.toolManager.addTool('868', effect2);
+  G.toolManager.addTool('609', source);
+  G.toolManager.addTool('438',dst);
 }
 
 // specific initialization for a demonstration
@@ -115,9 +102,6 @@ const mainLoop=() => {
 
   G.renderer.autoClear = false;
   G.renderer.render(G.scene3D, G.camera3D);
-  c.update(G.markerManager.all[607], G.markerManager.all[689]);
-  c2.update(G.markerManager.all[447], G.markerManager.all[689]);
-  c3.update(G.markerManager.all[689], G.markerManager.all[868]);
 
   window.requestAnimationFrame(mainLoop);
 }

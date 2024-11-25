@@ -1,7 +1,7 @@
 import Tool from "./tool.js";
 import G from "../global.js"
-import SoundSource from "./soundSource.js";
 import * as THREE from '../../lib/three/build/three.module.js';
+import SoundDestination from "./soundDestination.js";
 
 export default class Effect extends Tool {
 
@@ -14,14 +14,13 @@ export default class Effect extends Tool {
     }
 
     connectTo(t){
-        if(!(t instanceof SoundSource)){
+        if(((t instanceof Effect) || (t instanceof SoundDestination) )&& (t.connectedTool != this)){
             super.connectTo(t);
         }
     }
 
     update(){
         super.update();
-        console.log(this.volume);
         this.audioInput.gain.value = this.volume;
         let rot = new THREE.Euler();
         if (this.marker.isVisible) {
@@ -35,7 +34,7 @@ export default class Effect extends Tool {
     setParameter(param,value) {
         switch(param) {
             case "volumeRot" : this.volume = value*10 ; this.view.node.children[0].scale.set(value*3,value*3,value*3);
-            case "volumeDist": if(this.value != NaN){this.volume = value; this.view.node.children[0].scale.set(this.volume/10,this.volume/10,this.volume/10) }
+            case "volumeDist": if(this.value != NaN){this.volume = value*10; this.view.node.children[0].scale.set(this.volume/10,this.volume/10,this.volume/10) }
             break;
         }
     }

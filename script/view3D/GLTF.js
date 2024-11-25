@@ -40,5 +40,6 @@ export default class GLTF extends NodePose3D {
           }
         );
       this.node.add(gltfNode);
+      G.scene3D.add(this.node);
     }
   }
