@@ -14,7 +14,7 @@ export default class Effect extends Tool {
     }
 
     connectTo(t){
-        if((t instanceof Effect) || (t instanceof SoundDestination)){
+        if(((t instanceof Effect) || (t instanceof SoundDestination) )&& (t.connectedTool != this)){
             super.connectTo(t);
         }
     }
