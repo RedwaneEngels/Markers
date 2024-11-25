@@ -36,7 +36,9 @@ export default class Tool {
 
     disconnect() {
         this.connectedTool = null;
-        this.audioOutput
+        if (this.audioOutput!= null ) {
+            this.audioOutput.disconnect();
+        }   
     }
 
     calculateDistance(marker) {

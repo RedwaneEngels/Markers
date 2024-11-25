@@ -54,21 +54,16 @@ const initialize=()=>{
   G.captureSource.capture2Source();
   G.markerManager.updateFromCanvas(G.captureSource.sourceCtx.canvas);
 
-  // G.toolManager.addTool('607', new Tool(new Image21D()));
-  // G.toolManager.addTool('447', new Tool(new GLTF("./data/truck_02.gltf")));
-
   // audio 
   let dst = new SoundDestination(new ViewCube());
   let source = new SoundSource(new Equalizer());
   let effect = new Effect(new Volume());
-  let controller = new Controller(new GLTF("./data/truck_02.gltf"));
-  G.toolManager.addTool('868', dst);
+  // let controller = new Controller(new GLTF("./data/truck_02.gltf"));
+  // let dst2 = new SoundDestination(new GLTF("./data/truck_02.gltf"));
+  // G.toolManager.addTool('868', dst);
   G.toolManager.addTool('607', source);
   G.toolManager.addTool('689', effect);
-  G.toolManager.addTool('447', controller);
-
-  // equalizer 
-  // G.toolManager.addTool('288', new Tool(new Equalizer()));
+  G.toolManager.addTool('447', dst);
 }
 
 // specific initialization for a demonstration
