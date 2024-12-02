@@ -2,3 +2,14 @@
 #texture {
 display:inline-block;
 }
+
+#progress {
+    display: inline-block;
+}
+
+menu {
+    display: flex;
+    list-style: none;
+    padding: 0;
+    width: 400px;
+  }
