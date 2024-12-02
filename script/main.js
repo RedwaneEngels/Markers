@@ -52,6 +52,7 @@ const setUpListener=() => {
 // initialize all data (global and specific for a given demonstration)
 const initialize=()=>{
   G.initGlobal();
+  G.menuTool.initMenuItem()
   setUpListener();
   // texture 
   let texture = new THREE.CanvasTexture(document.getElementById('source'));
@@ -112,7 +113,6 @@ const mouseDown=(event) => {
       let id = findIdOnClick(x,y);
       
       addTool(id);
-      console.log(G.scene3D);
       break;
     default:break;
   }
@@ -120,7 +120,6 @@ const mouseDown=(event) => {
 
 const findIdOnClick=(x,y) => {
   const ids = G.markerManager.all;
-  console.log(ids); 
   for(let id in ids){
     if (ids[id].isVisible){
       const minMax = ids[id].quad.minMax();
@@ -142,17 +141,16 @@ const addTool=(id) =>{
     let newTool;
     if (ind == toolsTypeList.length-1){
       
-      newTool = new toolsTypeList[0]( new ViewCube());
-            newTool.setMarker(marker); 
+      newTool = new G.currentTool(new ViewCube());
+      newTool.setMarker(marker); 
     }
-    else { newTool = new toolsTypeList[ind+1]( new ViewCube());
+    else { newTool = new G.currentTool(new ViewCube());
             newTool.setMarker(marker);          
     }
     G.toolManager.tools[id] = newTool;
     
   }
-  else {G.toolManager.addTool(id,new toolsTypeList[0](new ViewCube()));}
-  console.log(G.toolManager.tools)
+  else {G.toolManager.addTool(id,new G.currentTool(new ViewCube()));}
 }
 
 // mainLoop (copy the capture to the source image then the source image is analyzed)

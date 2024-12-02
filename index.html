@@ -15,7 +15,17 @@
   <script src="script/main.js" type="module"></script>
 
 
+  <style>
+    div.boxes {
+    display:inline-flex;
+    }
 
+    menu {
+      list-style: none;
+      padding: 0,5,0,0;
+      width: 400px;
+    }
+  </style>
 
 </head>
 
@@ -65,11 +75,11 @@
   <div id="progress">
     <h3>Intermediate results (canvas2D, canvasBg3D)</h3>
     <!-- intermediate result -->
-    <canvas id="canvas2D" width="500" height="500"></canvas>
-    <menu>
-        <li>ok</li>
-        <li>ok</li>
-    </menu>
+     <div class="boxes">
+        <canvas id="canvas2D" width="500" height="500"></canvas>
+        <menu id="menuTool">
+        </menu>
+     </div>
   </div>
 
 

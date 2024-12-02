@@ -2,6 +2,9 @@ import MarkerManager from './marker/markerManager.js';
 import * as THREE from '../lib/three/build/three.module.js';
 import Image2D from './view/image2D.js'
 import ToolManager from './tool/toolManager.js';
+import Menu from './menu/menu.js';
+
+import { toolsTypeList } from './tool/toolsTypeList.js';
 
 export default class G {
   // GLOBALS :
@@ -18,6 +21,8 @@ export default class G {
   static nodes = {};
   static audioCtx;
   static result;
+  static menuTool; 
+  static currentTool;
   
   
   // default globals setup
@@ -25,8 +30,7 @@ export default class G {
     // manager
     G.markerManager=new MarkerManager();
     G.toolManager = new ToolManager(this);
-    console.log(G.markerManager);
-    console.log(G.toolManager);
+    G.menuTool = new Menu(toolsTypeList, "menuTool")
 
     const canvas = document.getElementById("canvas2D");
     G.result =canvas;
