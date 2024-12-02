@@ -54,6 +54,7 @@ const initialize=()=>{
   G.initGlobal();
   G.menuTool.initMenuItem()
   setUpListener();
+  G.audioCtx.Transport.start(0);
   // texture 
   let texture = new THREE.CanvasTexture(document.getElementById('source'));
   G.scene2D.background = texture;

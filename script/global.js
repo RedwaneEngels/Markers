@@ -54,7 +54,7 @@ export default class G {
     G.scene3D.add(light);
 
     // audio 
-    G.audioCtx = new AudioContext()
+    G.audioCtx = Tone.getContext()
 
     // create a axes helper
     // const axesHelper = new THREE.AxesHelper(5);
@@ -68,46 +68,5 @@ export default class G {
 
 
 
-  }
-
-  // DEPRECATIED
-   
-  // static update() {
-  //   for (const marker of Object.values(G.markerManager.all)) {
-  //     if (marker.isVisible) {
-  //       if (!G.nodes[marker.id]) { 
-  //         const image2D = new Image2D();
-  //         image2D.update(marker); 
-  //         G.nodes[marker.id] = image2D;
-  //         G.scene2D.add(G.nodes[marker.id].node); 
-  //       } else {
-  //         const existingImage2D = G.nodes[marker.id]; 
-  //         existingImage2D.update(marker); 
-  //       }
-  //     } else {
-  //       if (G.nodes[marker.id]) {
-  //         G.scene2D.remove(G.nodes[marker.id].node);
-  //         delete G.nodes[marker.id]; 
-  //       }
-  //     }
-  //   }
-  // }
-
-
-  // DEPRECATIED 
-
-  // static update2() {
-  //   for (const tool in G.toolManager.tools) {
-  //     if (G.toolManager.tools[tool].marker.isVisible) {
-  //       if (G.toolManager.tools[tool].view.is3D) {
-  //         G.scene3D.add(G.toolManager.tools[tool].view.node); 
-  //       }
-  //       else {
-  //         G.scene2D.add(G.toolManager.tools[tool].view.node); 
-  //       }
-  //     } 
-  //   }
-  // }
-  
-  
+  } 
 }
