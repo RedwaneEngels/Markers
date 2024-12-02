@@ -2,6 +2,7 @@ import Tool from "./tool.js";
 import G from "../global.js"
 import Effect from "./effect.js";
 import SoundDestination from "./soundDestination.js";
+import Controller from "./controller.js";
 
 export default class SoundSource extends Tool {
 
@@ -31,14 +32,7 @@ export default class SoundSource extends Tool {
     }
 
     verifyConnection(t){
-        let b =  ((t instanceof(Effect)) || (t instanceof(SoundDestination)))
-        if(!b){
-            //console.log(t)
-            //console.log(this)
-        }
-        else{}
-
-        return b;
+        return ((t instanceof Effect ) || (t instanceof SoundDestination)) && !(t instanceof Controller);
        }
 
 }
