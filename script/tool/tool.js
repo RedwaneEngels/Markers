@@ -1,4 +1,5 @@
 import Connector from "../view3D/connector.js";
+import G from "../global.js"
 
 export default class Tool {
 
@@ -23,7 +24,9 @@ export default class Tool {
     updateConnexion() {
         if (this.connectedTool != null) {
             this.connector.update(this.marker, this.connectedTool.marker);
-            if (!this.connectedTool.marker.isVisible) {
+            console.log(this.verifyConnection(this.connectedTool));
+            if (!this.connectedTool.marker.isVisible || !(this.verifyConnection(this.connectedTool)) ) {
+                console.log("Hello")
                 this.disconnect();
             }
         }
@@ -35,6 +38,7 @@ export default class Tool {
     }
 
     disconnect() {
+        G.scene3D.remove(this.connector.node);
         this.connectedTool = null;
         if (this.audioOutput!= null ) {
             this.audioOutput.disconnect();
@@ -46,4 +50,10 @@ export default class Tool {
         let marker1Pos = this.marker.posFilter.averagePose1().position; // position du marker de cette Tool 
         return Math.sqrt(Math.pow((marker2Pos.x  -  marker1Pos.x), 2) + Math.pow((marker2Pos.y - marker1Pos.y), 2));
     }
+    verifyConnection(){
+        return true
+    }
+
+
+
 }

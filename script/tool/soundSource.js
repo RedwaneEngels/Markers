@@ -19,7 +19,7 @@ export default class SoundSource extends Tool {
 
 
     connectTo(t) {
-        if ((t instanceof Effect) || (t instanceof SoundDestination) ){
+        if (this.verifyConnection(t) ){
             super.connectTo(t)
         } 
     }
@@ -29,5 +29,16 @@ export default class SoundSource extends Tool {
         this.analyser.getByteFrequencyData(this.dataArray);
         this.view.updateFrequency(this.dataArray);
     }
+
+    verifyConnection(t){
+        let b =  ((t instanceof(Effect)) || (t instanceof(SoundDestination)))
+        if(!b){
+            //console.log(t)
+            //console.log(this)
+        }
+        else{}
+
+        return b;
+       }
 
 }

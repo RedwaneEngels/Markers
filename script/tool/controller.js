@@ -21,4 +21,8 @@ export default class Controller extends Tool {
             this.connectedTool.setParameter(this.connectedTool.mapping["distance"],this.calculateDistance(this.connectedTool.marker));
         }
     }
+
+    verifyConnection(t){
+         return t instanceof Effect
+     }
 }
