@@ -9,7 +9,6 @@ export default class Menu {
     }
 
     initMenuItem() {
-        this.addDeleteItem();
         for (let item of this.items) {
             let li = document.createElement("li");
             let button = document.createElement("button");
@@ -25,8 +24,9 @@ export default class Menu {
     addDeleteItem() {
         let li = document.createElement("li");
         let button = document.createElement("button");
-        button.id = "delete";
-        button.textContent = "delete";
+        button.id = "Delete";
+        button.textContent = "Delete";
+        button.addEventListener("click", this.getItem, false)
         li.appendChild(button);
         this.elementMenu.appendChild(li);
     }
