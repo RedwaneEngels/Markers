@@ -54,6 +54,7 @@ const initialize=()=>{
   G.initGlobal();
   G.menuTool.initMenuItem()
   setUpListener();
+  G.audioCtx.Transport.start(0);
   // texture 
   let texture = new THREE.CanvasTexture(document.getElementById('source'));
   G.scene2D.background = texture;
@@ -135,20 +136,12 @@ const addTool=(id) =>{
   const idsTools =  G.toolManager.tools;
   if(Object.keys(idsTools).includes(id)){
     const marker = G.markerManager.all[id];
-    let ind = toolsTypeList.indexOf(idsTools[id].constructor);
     G.toolManager.tools[id].view.release();
     G.toolManager.tools[id].disconnect();
     let newTool;
-    if (ind == toolsTypeList.length-1){
-      
-      newTool = new G.currentTool(new ViewCube());
-      newTool.setMarker(marker); 
-    }
-    else { newTool = new G.currentTool(new ViewCube());
-            newTool.setMarker(marker);          
-    }
+    newTool = new G.currentTool(new ViewCube());
+    newTool.setMarker(marker); 
     G.toolManager.tools[id] = newTool;
-    
   }
   else {G.toolManager.addTool(id,new G.currentTool(new ViewCube()));}
 }

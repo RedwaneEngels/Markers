@@ -2,6 +2,7 @@ import Tool from "./tool.js";
 import G from "../global.js"
 import Effect from "./effect.js";
 import SoundDestination from "./soundDestination.js";
+import Controller from "./controller.js";
 
 export default class SoundSource extends Tool {
 
@@ -19,7 +20,7 @@ export default class SoundSource extends Tool {
 
 
     connectTo(t) {
-        if ((t instanceof Effect) || (t instanceof SoundDestination) ){
+        if (this.verifyConnection(t) ){
             super.connectTo(t)
         } 
     }
@@ -29,5 +30,9 @@ export default class SoundSource extends Tool {
         this.analyser.getByteFrequencyData(this.dataArray);
         this.view.updateFrequency(this.dataArray);
     }
+
+    verifyConnection(t){
+        return ((t instanceof Effect ) || (t instanceof SoundDestination)) && !(t instanceof Controller);
+       }
 
 }

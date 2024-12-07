@@ -43,4 +43,8 @@ export default class Effect extends Tool {
     let valeur_mod = valeur % (2 * Math.PI)
     return valeur_mod / (2 * Math.PI)
     }
+
+    verifyConnection(t){
+        return t instanceof(Effect) || t instanceof(SoundDestination)
+     }
 }

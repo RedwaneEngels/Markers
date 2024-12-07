@@ -1,4 +1,5 @@
 import Connector from "../view3D/connector.js";
+import G from "../global.js"
 
 export default class Tool {
 
@@ -23,7 +24,9 @@ export default class Tool {
     updateConnexion() {
         if (this.connectedTool != null) {
             this.connector.update(this.marker, this.connectedTool.marker);
-            if (!this.connectedTool.marker.isVisible) {
+            console.log(this.verifyConnection(this.connectedTool));
+            if (!this.connectedTool.marker.isVisible || !(this.verifyConnection(this.connectedTool)) ) {
+                console.log("Hello")
                 this.disconnect();
             }
         }
@@ -31,14 +34,15 @@ export default class Tool {
 
     connectTo(t) {
         this.connectedTool = t;                 // mémorise à qui on est connecté
-        this.audioOutput.connect(t.audioInput); // connecte les 2 noeuds audio de la librairie WebAudio
+        G.audioCtx.connect(this.audioOutput,t.audioInput); // connecte les 2 noeuds audio de la librairie WebAudio
     }
 
     disconnect() {
-        this.connectedTool = null;
+        G.scene3D.remove(this.connector.node);
         if (this.audioOutput!= null ) {
-            this.audioOutput.disconnect();
+            G.audioCtx.disconnect(this.audioOutput,this.connectedTool.audioInput)
         }   
+        this.connectedTool = null;
     }
 
     calculateDistance(marker) {
@@ -46,4 +50,10 @@ export default class Tool {
         let marker1Pos = this.marker.posFilter.averagePose1().position; // position du marker de cette Tool 
         return Math.sqrt(Math.pow((marker2Pos.x  -  marker1Pos.x), 2) + Math.pow((marker2Pos.y - marker1Pos.y), 2));
     }
+    verifyConnection(){
+        console.log("ff")
+    }
+
+
+
 }
