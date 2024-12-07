@@ -24,8 +24,7 @@ export default class Tool {
     updateConnexion() {
         if (this.connectedTool != null) {
             this.connector.update(this.marker, this.connectedTool.marker);
-            console.log(this.verifyConnection(this.connectedTool));
-            if (!this.connectedTool.marker.isVisible || !(this.verifyConnection(this.connectedTool)) ) {
+            if (!this.connectedTool.marker.isVisible || !(this.verifyConnection(this.connectedTool))  || !Object.values(G.toolManager.tools).includes(this.connectedTool) ) {
                 console.log("Hello")
                 this.disconnect();
             }
@@ -38,6 +37,7 @@ export default class Tool {
     }
 
     disconnect() {
+        this.connector.release();
         G.scene3D.remove(this.connector.node);
         if (this.audioOutput!= null && this.connectedTool != null) {
             Tone.disconnect(this.audioOutput,this.connectedTool.audioInput)

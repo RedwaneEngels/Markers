@@ -32,7 +32,7 @@ export default class SoundSource extends Tool {
     }
 
     verifyConnection(t){
-        return ((t instanceof Effect ) || (t instanceof SoundDestination)) && !(t instanceof Controller);
+        return ((t instanceof Effect ) || (t instanceof SoundDestination));
        }
 
 }

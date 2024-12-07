@@ -1,12 +1,12 @@
 import * as THREE from '../../lib/three/build/three.module.js';
 import G from '../global.js';
+import NodePose3D from './nodePose3D.js';
 
-export default class Connector {
+export default class Connector extends NodePose3D {
 
 
     constructor() {
-        this.node = new THREE.Group();
-
+        super();
         let geometryCube= new THREE.BoxGeometry(1,1,1);
         let geometryCone = new THREE.ConeGeometry(0.5,1,14);
         let material = new THREE. MeshPhongMaterial({color : 0x00f722f, side : THREE.DoubleSide});
@@ -15,7 +15,7 @@ export default class Connector {
         this.cone = new THREE.Mesh(geometryCone, material2);
         this.node.add(this.cube);
         this.node.add(this.cone);
-        
+        this.node.name = "Connector"
         G.scene3D.add(this.node);
     }
 
