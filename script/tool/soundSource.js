@@ -14,12 +14,12 @@ export default class SoundSource extends Tool {
         this.analyser.fftSize = 32;
         var bufferLength = this.analyser.frequencyBinCount; // nombre de fréquences analysées
         this.dataArray = new Uint8Array(bufferLength); // accueillera l'amplitude de chaque fréquence (pour fftSize=32 on récupère l'amplitude de 16 fréquences).
-        document.getElementById('sound').play();
+        if (this instanceof SoundSource) document.getElementById('sound').play();
     }
 
 
     connectTo(t) {
-        if ((t instanceof Effect) || (t instanceof SoundDestination) ){
+        if (this.verifyConnection(t) ){
             super.connectTo(t)
         } 
     }
@@ -29,5 +29,9 @@ export default class SoundSource extends Tool {
         this.analyser.getByteFrequencyData(this.dataArray);
         this.view.updateFrequency(this.dataArray);
     }
+
+    verifyConnection(t){
+        return ((t instanceof Effect ) || (t instanceof SoundDestination));
+       }
 
 }

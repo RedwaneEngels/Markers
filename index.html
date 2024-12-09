@@ -13,17 +13,31 @@
   <script src="lib/opencv.js"></script>
 
   <script src="script/main.js" type="module"></script>
+  <script src="lib/Tone.min.js"></script>
 
 
+  <style>
+    div.boxes {
+    display:inline-flex;
+    }
 
+    menu {
+      list-style: none;
+      padding: 0,5,0,0;
+      width: 400px;
+    }
+    button {
+      width: 100%;
+    }
+  </style>
 
 </head>
 
 <body>
 
   <div id="capture">
-    <img src="data/fixedImage03.png" />
-    <video width="512px" src="data/vidTest.mp4" muted loop></video>
+    <img src="data/fixedImage02.png" />
+    <video width="512px" src="data/vidTest3.mp4" controls muted loop></video>
   </div>
 
   <div id="source-result">
@@ -65,8 +79,11 @@
   <div id="progress">
     <h3>Intermediate results (canvas2D, canvasBg3D)</h3>
     <!-- intermediate result -->
-    <canvas id="canvas2D" width="500" height="500"></canvas>
-    <canvas id="canvasBg3D" width="500" height="500"></canvas>
+     <div class="boxes">
+        <canvas id="canvas2D" width="500" height="500"></canvas>
+        <menu id="menuTool">
+        </menu>
+     </div>
   </div>
 
 

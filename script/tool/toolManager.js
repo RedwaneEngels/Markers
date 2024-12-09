@@ -10,6 +10,7 @@ export default class ToolManager {
     addTool(id, tool) {
         let m = this.global.markerManager.addMarker(id);
         tool.setMarker(m);
+        console.log(m);
         this.tools[id] = tool;
     }
 
@@ -42,6 +43,12 @@ export default class ToolManager {
                 }
             }
         }
-        tool.connectTo(toolDst.tool);
+        this.connect(tool, toolDst.tool);
+    }
+
+    connect(tool, withTool) {
+        if (tool.connectedTool != withTool) {
+            tool.connectTo(withTool);
+        }
     }
 }

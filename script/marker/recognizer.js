@@ -71,7 +71,7 @@ export default class Recognizer {
     for(let i=0; i<allContour.size();i++) {
       let cnt=allContour.get(i);
       let tmp = new cv.Mat();
-      cv.approxPolyDP(cnt,tmp,3,true);
+      cv.approxPolyDP(cnt,tmp,10,true);
       if(tmp.size().height==4){
         res.push_back(tmp);
         tmp.delete();

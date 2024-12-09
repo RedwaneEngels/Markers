@@ -22,6 +22,7 @@ import Effect from './tool/effect.js';
 import Sphere from './view3D/sphere.js';
 import Volume from './view3D/volume.js';
 import Controller from './tool/controller.js';
+import { toolsTypeList } from './tool/toolsTypeList.js';
 
 /**
  * main (loading, launch) 
@@ -44,16 +45,34 @@ const start=()=> {
   window.requestAnimationFrame(mainLoop);
 }
 
+const setUpListener=() => {
+  G.result.addEventListener("mousedown",mouseDown);
+}
+
 // initialize all data (global and specific for a given demonstration)
 const initialize=()=>{
   G.initGlobal();
-  initializeDemo1();
+  G.menuTool.initMenuItem()
+  setUpListener();
+  Tone.Transport.start(0);
   // texture 
   let texture = new THREE.CanvasTexture(document.getElementById('source'));
   G.scene2D.background = texture;
   G.captureSource.capture2Source();
   G.markerManager.updateFromCanvas(G.captureSource.sourceCtx.canvas);
+ //videoDemo();
 
+}
+
+// specific initialization for a demonstration
+const initializeDemo1=()=>{
+  let dst = new SoundDestination(new ViewCube());
+  let source = new SoundSource(new Equalizer());
+  G.toolManager.addTool('607', source);
+  G.toolManager.addTool('288',dst);
+}
+
+const videoDemo=()=>{
   // audio 
   let dst = new SoundDestination(new ViewCube());
   let source = new SoundSource(new Equalizer());
@@ -65,14 +84,10 @@ const initialize=()=>{
   G.toolManager.addTool('447', effect);
   G.toolManager.addTool('868', effect2);
   G.toolManager.addTool('609', source);
-  G.toolManager.addTool('438',dst);
+  //G.toolManager.addTool('438',dst);
 }
 
-// specific initialization for a demonstration
-const initializeDemo1=()=>{
-
-}
-
+/* DEPRECATED 
 const QuadTracing = () => {
   const canvas = document.getElementById("canva1");
   const context = canvas.getContext("2d");
@@ -86,6 +101,48 @@ const QuadTracing = () => {
       quad.draw2D(context,"red");
     }
   }
+}*/
+
+const mouseDown=(event) => {
+  let mouseX = event.layerX-G.result.offsetLeft;
+  let mouseY = event.layerY-G.result.offsetTop;
+  const x = ((2 * mouseX) / G.result.width )- 1;
+  const y = 1 - ((2 * mouseY) / G.result.height);
+  switch(event.button) {
+    case 0: // left button
+
+      let id = findIdOnClick(x,y);
+      
+      addTool(id);
+      break;
+    default:break;
+  }
+}
+
+const findIdOnClick=(x,y) => {
+  const ids = G.markerManager.all;
+  for(let id in ids){
+    if (ids[id].isVisible){
+      const minMax = ids[id].quad.minMax();
+      if(x >= minMax[0] && x <= minMax[1] && y >= minMax[2] && y <= minMax[3]){
+        return id; 
+      }
+    }
+
+  }
+}
+
+const addTool=(id) =>{
+  const idsTools =  G.toolManager.tools;
+  if(Object.keys(idsTools).includes(id)){
+    const marker = G.markerManager.all[id];
+    G.toolManager.tools[id].view.release();
+    G.toolManager.tools[id].disconnect();
+    let newTool = new G.currentTool(new ViewCube());
+    newTool.setMarker(marker); 
+    G.toolManager.tools[id] = newTool;
+  }
+  else {G.toolManager.addTool(id,new G.currentTool(new ViewCube()));}
 }
 
 // mainLoop (copy the capture to the source image then the source image is analyzed)

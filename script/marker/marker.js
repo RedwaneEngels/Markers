@@ -11,6 +11,7 @@ export default class Marker {
     this.maxNoVisible = 60;
     this.pos = new Pose();
     this.posFilter = new PoseFilter();
+    this.persistence = false;
   }
 
   getPose() {
@@ -23,6 +24,12 @@ export default class Marker {
 
   distanceTo(marker) {
     return this.pos.position.distanceTo(marker.position3D());
+  }
+  getPersistence(){
+    return this.persistence;
+  }
+  setPersistence(bool){
+    this.persistence = bool;
   }
 
 

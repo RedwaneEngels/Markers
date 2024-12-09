@@ -33,8 +33,8 @@ export default class Effect extends Tool {
 
     setParameter(param,value) {
         switch(param) {
-            case "volumeRot" : this.volume = value*10 ; this.view.node.children[0].scale.set(value*3,value*3,value*3);
-            case "volumeDist": if(this.value != NaN){this.volume = value*10; this.view.node.children[0].scale.set(this.volume/10,this.volume/10,this.volume/10) }
+            case "volumeRot" : this.volume += value ; this.view.node.children[0].scale.set(value*3,value*3,value*3);
+            case "volumeDist": if(this.value != NaN){this.volume = value; this.view.node.children[0].scale.set(this.volume/10,this.volume/10,this.volume/10) }
             break;
         }
     }
@@ -43,4 +43,8 @@ export default class Effect extends Tool {
     let valeur_mod = valeur % (2 * Math.PI)
     return valeur_mod / (2 * Math.PI)
     }
+
+    verifyConnection(t){
+        return t instanceof(Effect) || t instanceof(SoundDestination)
+     }
 }
