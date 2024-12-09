@@ -25,7 +25,6 @@ export default class Tool {
         if (this.connectedTool != null) {
             this.connector.update(this.marker, this.connectedTool.marker);
             if (!this.connectedTool.marker.isVisible || !(this.verifyConnection(this.connectedTool))  || !Object.values(G.toolManager.tools).includes(this.connectedTool) ) {
-                console.log("Hello")
                 this.disconnect();
             }
         }
@@ -51,7 +50,6 @@ export default class Tool {
         return Math.sqrt(Math.pow((marker2Pos.x  -  marker1Pos.x), 2) + Math.pow((marker2Pos.y - marker1Pos.y), 2));
     }
     verifyConnection(){
-        console.log("ff")
     }
 
 

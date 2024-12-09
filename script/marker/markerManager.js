@@ -1,3 +1,4 @@
+import { PredefMarker } from '../utils/predef.js';
 import Marker from './marker.js';
 import Recognizer from './recognizer.js';
 
@@ -11,6 +12,11 @@ export default class MarkerManager {
   addMarker(id) {
     let m = new Marker(id);
     this.all[id] = m;
+    //console.log(id in PredefMarker);
+    console.log(PredefMarker.includes(id))
+    if(PredefMarker.includes(id)){
+      m.setPersistence(true);
+    }
     return m;
   }
 
@@ -26,11 +32,18 @@ export default class MarkerManager {
   // in : allRecognized = all quads {id1 : quad1, id2 : quad2, ...} 
   updateFromRecognized(allRecognized) {
     for (let id in this.all) {
+      if(this.all[id].getPersistence()){
+        console.log(id);
       this.all[id].countNoVisible++;
       if (this.all[id].countNoVisible>this.all[id].maxNoVisible){
         this.all[id].isVisible = false;
         this.all[id].countNoVisible = 0;
       }
+    }
+    else{this.all[id].isVisible = false;
+      this.all[id].countNoVisible = 0;
+    }
+    
     }
     
     const canvas = document.getElementById("canva1");

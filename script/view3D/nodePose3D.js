@@ -43,6 +43,8 @@ export default class NodePose3D {
    }
    release() {
     console.log(this.node.name + " has been released")
-    this.node.parent.remove(this.node);
+    if(this.node.parent != null){
+      this.node.parent.remove(this.node);
+    } 
   }
 }
