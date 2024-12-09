@@ -1,5 +1,12 @@
 redwane.engels.etu@univ-lille.fr, angel.hely.etu@univ-lille.fr
 
+
+#### image et video perso
+
+[image01](https://nextcloud.univ-lille.fr/remote.php/dav/files/A226144/PJE/20241209_101410.jpg)
+
+[video01](https://nextcloud.univ-lille.fr/index.php/apps/files/?dir=/PJE&openfile=291311765)
+
 ---
 ## Travail 01 :
 

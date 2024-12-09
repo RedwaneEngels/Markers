@@ -54,7 +54,7 @@ const initialize=()=>{
   G.initGlobal();
   G.menuTool.initMenuItem()
   setUpListener();
-  G.audioCtx.Transport.start(0);
+  Tone.Transport.start(0);
   // texture 
   let texture = new THREE.CanvasTexture(document.getElementById('source'));
   G.scene2D.background = texture;
@@ -138,8 +138,7 @@ const addTool=(id) =>{
     const marker = G.markerManager.all[id];
     G.toolManager.tools[id].view.release();
     G.toolManager.tools[id].disconnect();
-    let newTool;
-    newTool = new G.currentTool(new ViewCube());
+    let newTool = new G.currentTool(new ViewCube());
     newTool.setMarker(marker); 
     G.toolManager.tools[id] = newTool;
   }

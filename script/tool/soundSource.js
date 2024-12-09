@@ -2,7 +2,6 @@ import Tool from "./tool.js";
 import G from "../global.js"
 import Effect from "./effect.js";
 import SoundDestination from "./soundDestination.js";
-import Controller from "./controller.js";
 
 export default class SoundSource extends Tool {
 
@@ -15,7 +14,7 @@ export default class SoundSource extends Tool {
         this.analyser.fftSize = 32;
         var bufferLength = this.analyser.frequencyBinCount; // nombre de fréquences analysées
         this.dataArray = new Uint8Array(bufferLength); // accueillera l'amplitude de chaque fréquence (pour fftSize=32 on récupère l'amplitude de 16 fréquences).
-        document.getElementById('sound').play();
+        if (this instanceof SoundSource) document.getElementById('sound').play();
     }
 
 
@@ -32,7 +31,7 @@ export default class SoundSource extends Tool {
     }
 
     verifyConnection(t){
-        return ((t instanceof Effect ) || (t instanceof SoundDestination)) && !(t instanceof Controller);
+        return ((t instanceof Effect ) || (t instanceof SoundDestination));
        }
 
 }

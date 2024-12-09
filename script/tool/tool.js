@@ -24,8 +24,7 @@ export default class Tool {
     updateConnexion() {
         if (this.connectedTool != null) {
             this.connector.update(this.marker, this.connectedTool.marker);
-            console.log(this.verifyConnection(this.connectedTool));
-            if (!this.connectedTool.marker.isVisible || !(this.verifyConnection(this.connectedTool)) ) {
+            if (!this.connectedTool.marker.isVisible || !(this.verifyConnection(this.connectedTool))  || !Object.values(G.toolManager.tools).includes(this.connectedTool) ) {
                 console.log("Hello")
                 this.disconnect();
             }
@@ -34,13 +33,14 @@ export default class Tool {
 
     connectTo(t) {
         this.connectedTool = t;                 // mémorise à qui on est connecté
-        G.audioCtx.connect(this.audioOutput,t.audioInput); // connecte les 2 noeuds audio de la librairie WebAudio
+        Tone.connect(this.audioOutput,t.audioInput); // connecte les 2 noeuds audio de la librairie WebAudio
     }
 
     disconnect() {
+        this.connector.release();
         G.scene3D.remove(this.connector.node);
-        if (this.audioOutput!= null ) {
-            G.audioCtx.disconnect(this.audioOutput,this.connectedTool.audioInput)
+        if (this.audioOutput!= null && this.connectedTool != null) {
+            Tone.disconnect(this.audioOutput,this.connectedTool.audioInput)
         }   
         this.connectedTool = null;
     }

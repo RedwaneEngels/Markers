@@ -43,6 +43,12 @@ export default class ToolManager {
                 }
             }
         }
-        tool.connectTo(toolDst.tool);
+        this.connect(tool, toolDst.tool);
+    }
+
+    connect(tool, withTool) {
+        if (tool.connectedTool != withTool) {
+            tool.connectTo(withTool);
+        }
     }
 }
