@@ -2,11 +2,12 @@ import Tool from "./tool.js";
 import G from "../global.js"
 import Effect from "./effect.js";
 import SoundDestination from "./soundDestination.js";
+import Equalizer from "../view3D/equalizer.js";
 
 export default class SoundSource extends Tool {
 
-    constructor(v) {
-        super(v);
+    constructor() {
+        super(new Equalizer());
         this.source = G.audioCtx.createMediaElementSource(document.getElementById('sound'));
         this.audioOutput = this.source;
         this.analyser = G.audioCtx.createAnalyser(); // AudioNode pour analyser un son en fréquence

@@ -1,10 +1,11 @@
 import SoundSource from "../soundSource.js";
 import G from "../../global.js"
+import Equalizer from "../../view3D/equalizer.js";
 
 export default class MelodySource extends SoundSource {
 
-    constructor(v){
-        super(v);
+    constructor(){
+        super(new Equalizer());
         const notes = ["D3","A3","D3","F#3","A2","E3"]; // succession de notes
     let curNote = 0;
 

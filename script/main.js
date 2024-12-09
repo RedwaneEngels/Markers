@@ -138,11 +138,11 @@ const addTool=(id) =>{
     const marker = G.markerManager.all[id];
     G.toolManager.tools[id].view.release();
     G.toolManager.tools[id].disconnect();
-    let newTool = new G.currentTool(new ViewCube());
+    let newTool = new G.currentTool();
     newTool.setMarker(marker); 
     G.toolManager.tools[id] = newTool;
   }
-  else {G.toolManager.addTool(id,new G.currentTool(new ViewCube()));}
+  else {G.toolManager.addTool(id,new G.currentTool());}
 }
 
 // mainLoop (copy the capture to the source image then the source image is analyzed)

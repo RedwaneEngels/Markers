@@ -12,8 +12,6 @@ export default class MarkerManager {
   addMarker(id) {
     let m = new Marker(id);
     this.all[id] = m;
-    //console.log(id in PredefMarker);
-    console.log(PredefMarker.includes(id))
     if(PredefMarker.includes(id)){
       m.setPersistence(true);
     }
@@ -33,7 +31,6 @@ export default class MarkerManager {
   updateFromRecognized(allRecognized) {
     for (let id in this.all) {
       if(this.all[id].getPersistence()){
-        console.log(id);
       this.all[id].countNoVisible++;
       if (this.all[id].countNoVisible>this.all[id].maxNoVisible){
         this.all[id].isVisible = false;

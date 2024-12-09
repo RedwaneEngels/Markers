@@ -2,11 +2,12 @@ import Tool from "./tool.js";
 import G from "../global.js"
 import * as THREE from '../../lib/three/build/three.module.js';
 import SoundDestination from "./soundDestination.js";
+import Volume from "../view3D/volume.js";
 
 export default class Effect extends Tool {
 
-    constructor(v) {
-        super(v);
+    constructor() {
+        super(new Volume());
         this.audioInput = G.audioCtx.createGain();
         this.volume = 0;
         this.audioOutput = this.audioInput;

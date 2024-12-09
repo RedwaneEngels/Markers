@@ -1,9 +1,10 @@
 import SoundSource from "../soundSource.js";
 import G from "../../global.js"
+import Equalizer from "../../view3D/equalizer.js";
 
 export default class DrumSource extends SoundSource{
-    constructor(v){
-        super(v);
+    constructor(){
+        super(new Equalizer());
         this.source = new Tone.Gain(1.0); // permet de fusionner la sortie des 2 sons suivants
         this.audioOutput = this.source;
         this.kick = new Tone.MembraneSynth().connect(this.source);

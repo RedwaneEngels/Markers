@@ -2,11 +2,12 @@ import G from "../global.js"
 import * as THREE from '../../lib/three/build/three.module.js';
 import Tool from "./tool.js";
 import Effect from "./effect.js";
+import Sphere from "../view3D/sphere.js";
 
 export default class Controller extends Tool {
 
-    constructor(v) {
-        super(v);
+    constructor() {
+        super(new Sphere());
     }
 
     connectTo(t) {
