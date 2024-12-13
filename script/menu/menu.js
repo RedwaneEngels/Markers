@@ -32,7 +32,12 @@ export default class Menu {
     }
 
     getItem(item) {
-        G.currentTool =  item.currentTarget.myParam
+        if (G.currentButton != null ) {
+            G.currentButton.style.backgroundColor = "";
+        }
+        G.currentButton = item.currentTarget;
+        G.currentButton.style.backgroundColor = "Green"
+        G.currentTool =  item.currentTarget.myParam;
     }
 
 

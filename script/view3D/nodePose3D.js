@@ -3,9 +3,14 @@ import * as THREE from '../../lib/three/build/three.module.js';
 export default class NodePose3D {
     constructor() {
       this.node=new THREE.Group();
+      this.valueRotation = 0
     }
   
     update(marker) {
+      this.updatePose(marker)
+    }
+
+    updatePose(marker) {
       marker.pos.setFromHomography(this.extractImage(marker.quad))
       marker.posFilter.addPose(marker.pos.copyPose());
       let averagePose = marker.posFilter.averagePose1();
@@ -41,6 +46,11 @@ export default class NodePose3D {
         transform.delete();
         return res
    }
+
+   normaliser_radian(valeur) {
+    return (valeur + Math.PI) / (2 * Math.PI)
+    }
+
    release() {
     console.log(this.node.name + " has been released")
     if(this.node.parent != null){

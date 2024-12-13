@@ -19,7 +19,8 @@ export default class Controller extends Tool {
     update() {
         super.update();
         if (this.connectedTool != null && this.connectedTool.marker.isVisible) {
-            this.connectedTool.setParameter(this.connectedTool.mapping["distance"],this.calculateDistance(this.connectedTool.marker));
+            let dst = this.calculateDistance(this.connectedTool.marker); 
+            this.connectedTool.setParameter(this.connectedTool.mapping["distance"],dst);
         }
     }
 

@@ -12,6 +12,15 @@ export default class Effect extends Tool {
         this.volume = 0;
         this.audioOutput = this.audioInput;
         this.mapping = {"rotZ":"volumeRot","distance":"volumeDist"};
+        
+    }
+
+    initValueRotation(matrix) {
+        if (this.view.valueRotation == 0) {
+            let rot = new THREE.Euler();
+            rot.setFromRotationMatrix(matrix);
+            this.view.valueRotation = rot.z;
+        }
     }
 
     connectTo(t){
@@ -22,27 +31,40 @@ export default class Effect extends Tool {
 
     update(){
         super.update();
-        this.audioInput.gain.value = this.volume;
+        let matrix = this.marker.pos.getMatrix4()
+        this.initValueRotation(matrix)
+
+        if (Number.isFinite(this.volume)) {
+            this.audioInput.gain.value = this.volume;
+        } 
+
         let rot = new THREE.Euler();
         if (this.marker.isVisible) {
-            rot.setFromRotationMatrix(this.marker.pos.getMatrix4());
-            let radNorm = this.normaliser_radian(rot.z)
-            this.setParameter(this.mapping["rotZ"],radNorm);
+            rot.setFromRotationMatrix(matrix);
+            let valueRotation = this.normaliser_radian(rot.z - this.view.valueRotation)
+            // console.log(valueRotation);
+            this.setParameter(this.mapping["rotZ"],valueRotation);
         }
        
     }
 
     setParameter(param,value) {
         switch(param) {
-            case "volumeRot" : this.volume += value ; this.view.node.children[0].scale.set(value*3,value*3,value*3);
-            case "volumeDist": if(this.value != NaN){this.volume = value; this.view.node.children[0].scale.set(this.volume/10,this.volume/10,this.volume/10) }
+            case "volumeRot" : 
+                this.volume += value; 
+                this.view.node.children[0].scale.set(value,value,value);
+                break;
+            case "volumeDist": 
+            if(this.value != NaN){
+                this.volume += value;  
+                this.view.node.children[0].scale.set(this.volume,this.volume,this.volume) 
+            }
             break;
         }
     }
 
     normaliser_radian(valeur) {
-    let valeur_mod = valeur % (2 * Math.PI)
-    return valeur_mod / (2 * Math.PI)
+    return (valeur + Math.PI) / (2 * Math.PI)
     }
 
     verifyConnection(t){

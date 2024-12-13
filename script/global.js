@@ -23,6 +23,7 @@ export default class G {
   static result;
   static menuTool; 
   static currentTool;
+  static currentButton;
   
   
   // default globals setup
@@ -31,6 +32,7 @@ export default class G {
     G.markerManager=new MarkerManager();
     G.toolManager = new ToolManager(this);
     G.menuTool = new Menu(toolsTypeList, "menuTool")
+    G.currentButton = null;
 
     const canvas = document.getElementById("canvas2D");
     G.result =canvas;
