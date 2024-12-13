@@ -1,11 +1,18 @@
 redwane.engels.etu@univ-lille.fr, angel.hely.etu@univ-lille.fr
 
 
+#### prérequis 
+
+téléchargez [datalib.zip](https://www.fil.univ-lille.fr/~aubert/pjeMarker/dataLib.zip) et mettez les dossier dans la racine du dépot 
+
+Si vous souhaitez utiliser les vidéos personnalisées ci-dessous, vous devez les mettre dans le dossier data et 
+dans **index.html** ligne 39 pour changer l'image, ligne 40 pour changer la vidéo, puis dans **script/main.js**, modifiez le 3e paramètre de `G.captureSource = new CaptureSource('capture','source','video')` ligne 35 avec `video`  ou `fixedImage` ou `webcam`
+
 #### image et video perso
 
 [image01](https://nextcloud.univ-lille.fr/remote.php/dav/files/A226144/PJE/20241209_101410.jpg)
 
-[video01](https://nextcloud.univ-lille.fr/index.php/apps/files/?dir=/PJE&openfile=291311765)
+[video01](https://nextcloud.univ-lille.fr/index.php/apps/files/?dir=/Shared&openfile=291335804)
 
 ---
 ## Travail 01 :
@@ -92,4 +99,6 @@ Tout est fait et est fonctionnel
 ##### Preuve image 
 ![résultat image](./snapshot/Incrustation2D3D.png)
 
+
+# Rendu final 
 

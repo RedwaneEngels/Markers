@@ -60,7 +60,7 @@ const initialize=()=>{
   G.scene2D.background = texture;
   G.captureSource.capture2Source();
   G.markerManager.updateFromCanvas(G.captureSource.sourceCtx.canvas);
- //videoDemo();
+  videoDemo();
 
 }
 
@@ -73,18 +73,15 @@ const initializeDemo1=()=>{
 }
 
 const videoDemo=()=>{
-  // audio 
-  let dst = new SoundDestination(new ViewCube());
-  let source = new SoundSource(new Equalizer());
-  let effect = new Effect(new Volume());
-  let effect2 = new Effect(new Volume());
-  // let controller = new Controller(new GLTF("./data/truck_02.gltf"));
-  // let dst2 = new SoundDestination(new GLTF("./data/truck_02.gltf"));
-  // G.toolManager.addTool('868', dst);
+  let dst = new SoundDestination();
+  let source = new SoundSource();
+  let effect = new Effect();
+  let ctrl = new Controller();
+
   G.toolManager.addTool('447', effect);
-  G.toolManager.addTool('868', effect2);
-  G.toolManager.addTool('609', source);
-  //G.toolManager.addTool('438',dst);
+  G.toolManager.addTool('689', ctrl);
+  G.toolManager.addTool('579', source);
+  G.toolManager.addTool('868',dst);
 }
 
 /* DEPRECATED 
