@@ -60,7 +60,7 @@ const initialize=()=>{
   G.scene2D.background = texture;
   G.captureSource.capture2Source();
   G.markerManager.updateFromCanvas(G.captureSource.sourceCtx.canvas);
-  videoDemo();
+  // videoDemo();
 
 }
 
