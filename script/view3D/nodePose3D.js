@@ -3,11 +3,15 @@ import * as THREE from '../../lib/three/build/three.module.js';
 export default class NodePose3D {
     constructor() {
       this.node=new THREE.Group();
-      this.valueRotation = 0
+      this.angle = 0
     }
   
     update(marker) {
+      let matrix = marker.pos.getMatrix4()
       this.updatePose(marker)
+      let rot = new THREE.Euler();
+      rot.setFromRotationMatrix(matrix);
+      this.angle = rot.z;
     }
 
     updatePose(marker) {

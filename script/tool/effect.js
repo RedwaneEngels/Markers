@@ -12,6 +12,7 @@ export default class Effect extends Tool {
         this.volume = 0;
         this.audioOutput = this.audioInput;
         this.mapping = {"rotZ":"volumeRot","distance":"volumeDist"};
+        this.last_rot = 0;
         
     }
 
@@ -38,28 +39,36 @@ export default class Effect extends Tool {
             this.audioInput.gain.value = this.volume;
         } 
 
-        let rot = new THREE.Euler();
+        // let rot = new THREE.Euler();
         if (this.marker.isVisible) {
-            rot.setFromRotationMatrix(matrix);
-            let valueRotation = this.normaliser_radian(rot.z - this.view.valueRotation)
+            // rot.setFromRotationMatrix(matrix);
+            // let valueRotation = this.normaliser_radian(rot.z - this.view.valueRotation)
             // console.log(valueRotation);
-            this.setParameter(this.mapping["rotZ"],valueRotation);
+            // this.setParameter(this.mapping["rotZ"],valueRotation);
+            let valueRotation;
+            if (this.last_rot != 0) {
+                valueRotation = (this.view.angle - this.last_rot)
+            } else {
+                valueRotation = 0;
+            }
+            this.setParameter(this.mapping['rotZ'], valueRotation, this.view);
+            this.last_rot = this.view.angle;
         }
        
     }
 
-    setParameter(param,value) {
+    setParameter(param,value, view) {
+        value = this.normaliser_radian(value)
         switch(param) {
             case "volumeRot" : 
-                this.volume += value; 
-                this.view.node.children[0].scale.set(value,value,value);
+                this.volume = value; 
+                view.node.children[0].scale.set(value,value,value);
+                console.log("here")
                 break;
-            case "volumeDist": 
-            if(this.value != NaN){
-                this.volume += value;  
-                this.view.node.children[0].scale.set(this.volume,this.volume,this.volume) 
-            }
-            break;
+            case "volumeDist":
+                this.volume = value;  
+                view.node.children[0].scale.set(value,value,value)  
+                break;
         }
     }
 
