@@ -6,7 +6,7 @@ export default class MelodySource extends SoundSource {
 
     constructor(){
         super(new Equalizer());
-        const notes = ["D3","A3","D3","F#3","A2","E3"]; // succession de notes
+        const notes = ["D4","D4","D5","A4","G4","F#4", "D4", "D4", "D5", "A4", "G4", "F#4", "E4","E4","E5","A4","G4","F4"]; // succession de notes
     let curNote = 0;
 
     this.source = new Tone.AMSynth();

@@ -78,10 +78,10 @@ const videoDemo=()=>{
   let effect = new Effect();
   let ctrl = new Controller();
 
-  G.toolManager.addTool('447', effect);
+  G.toolManager.addTool('447', source);
   G.toolManager.addTool('689', ctrl);
-  G.toolManager.addTool('579', source);
-  G.toolManager.addTool('868',dst);
+  G.toolManager.addTool('609', effect);
+  G.toolManager.addTool('579',dst);
 }
 
 /* DEPRECATED 

@@ -22,7 +22,6 @@ export default class NodePose3D {
       this.node.matrixAutoUpdate = false;
       let visible = marker.isVisible;
       this.node.traverse(child => {child.visible=visible;});
-      this.node.rotateOnAxis(new THREE.Vector3(1,0,0),Math.PI/10.0)
     }
 
     updateFrequency(dataArray) {

@@ -14,6 +14,7 @@ export default class Marker {
     this.persistence = false;
   }
 
+
   getPose() {
     return this.pos;
   }
@@ -31,7 +32,6 @@ export default class Marker {
   setPersistence(bool){
     this.persistence = bool;
   }
-
 
 }
 
